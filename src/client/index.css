@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+:root {
+  --tt-rose: #e9bfcb;
+  --tt-lavender: #b8b5dc;
+  --tt-sage: #a9cdbe;
+  --tt-cream: #f1d9a8;
+  --tt-midnight: #52617c;
+  --tt-ink: #2d3548;
+  --tt-bg: #fdf7ec;
+  --tt-panel: #f7ebd6;
+  --tt-wood: #8c6245;
+  --tt-wood-light: #c99d6b;
+  --tt-invalid: #d95f76;
+}
+
+html,
+body {
+  background-color: var(--tt-bg);
+  color: var(--tt-ink);
+  font-family:
+    'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pixel-heading {
+  font-family:
+    'Courier New', 'Lucida Console', ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pixel-crisp {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+.pixel-panel {
+  background-color: var(--tt-panel);
+  border: 3px solid var(--tt-ink);
+  box-shadow: 4px 4px 0 var(--tt-ink);
+}
+
+.pixel-panel-sm {
+  background-color: #fffaf0;
+  border: 2px solid var(--tt-ink);
+  box-shadow: 3px 3px 0 var(--tt-ink);
+}
+
+.pixel-btn {
+  border: 2px solid var(--tt-ink);
+  box-shadow: 3px 3px 0 var(--tt-ink);
+  transition: transform 75ms steps(2), box-shadow 75ms steps(2),
+    background-color 100ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--tt-ink);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--tt-ink);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+@keyframes pixelPop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pixelTwinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.75);
+    opacity: 0.6;
+  }
+}
+
+.animate-pixel-pop {
+  animation: pixelPop 220ms steps(4) forwards;
+}
+
+.animate-pixel-twinkle {
+  animation: pixelTwinkle 900ms steps(2) infinite;
+}
