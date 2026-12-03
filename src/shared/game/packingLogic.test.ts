@@ -5,17 +5,27 @@ import {
   ALL_LEVELS,
   applyHint,
   buildBoardGrid,
+  buildShareCommentText,
+  buildShareGrid,
   calculateStars,
   countFilledCells,
   createInitialGameState,
+  decodeLeaderboardScore,
+  encodeLeaderboardScore,
+  findTouchingNeighborPairs,
   formatDuration,
   formatUtcDateString,
   getDailyChallengeForDate,
   getDailyChallengeNumber,
+  getEffectiveStreakState,
   getOccupiedCells,
   getShapeBounds,
+  getStreakFlair,
+  INITIAL_STREAK_STATE,
   isPuzzleComplete,
   LEVEL_1,
+  LEVEL_2,
+  LEVEL_3,
   nextRotation,
   normalizeShape,
   placeOrMoveItem,
@@ -23,7 +33,9 @@ import {
   resetLevelState,
   rotateItemInState,
   rotateShape,
+  solutionEntriesToPlacedItems,
   undoLastMove,
+  updateStreak,
   validateCompletionPayload,
   validatePlacement,
 } from './index.ts';
@@ -441,3 +453,241 @@ void describe('Completion payload validation and anti-spam guards', () => {
     assert.equal(invalidStars.ok, false);
   });
 });
+
+void describe('buildShareGrid pure emoji crate generator and comment formatting', () => {
+  void it('builds an exact 5x4 colored cat square grid for Level 1 solution', () => {
+    const grid = buildShareGrid({ level: LEVEL_1 });
+    assert.equal(
+      grid,
+      [
+        '🟧🟧🟫🟫🟫',
+        '🟧🟧🟫🟫🟫',
+        '🟦🟦🟩🟨🟨',
+        '🟪🟪🟩🟩🟨',
+      ].join('\n')
+    );
+  });
+
+  void it('builds a 5x5 grid respecting rotated placements in Level 2', () => {
+    const grid = buildShareGrid({
+      level: LEVEL_2,
+      placedItems: solutionEntriesToPlacedItems(LEVEL_2.solution),
+    });
+    const rows = grid.split('\n');
+    assert.equal(rows.length, 5);
+    for (const row of rows) {
+      assert.equal(Array.from(row).length, 5);
+      assert.equal(row.includes('⬛'), false);
+    }
+    assert.equal(
+      grid,
+      [
+        '🟧🟧⬜⬜🟥',
+        '🟧🟧⬜🟥🟥',
+        '🟫🟫⬜🟫🟫',
+        '🟫🟫🟩🟩🟫',
+        '🟫🟫🟩🟦🟦',
+      ].join('\n')
+    );
+  });
+
+  void it('builds a 6x4 grid for Level 3 and handles empty or partial placements gracefully', () => {
+    const fullL3 = buildShareGrid({ level: LEVEL_3 });
+    assert.equal(
+      fullL3,
+      [
+        '🟨🟨🟨🟧🟧🟪',
+        '🟥🟥🟨🟧🟧🟪',
+        '🟥🟩🟩🟫🟫🟫',
+        '🟦🟦🟩🟫🟫🟫',
+      ].join('\n')
+    );
+
+    const partialL1 = buildShareGrid({
+      level: LEVEL_1,
+      placedItems: [{ itemId: 'hoodie', position: { x: 0, y: 0 }, rotation: 0 }],
+    });
+    assert.equal(
+      partialL1,
+      [
+        '🟧🟧⬛⬛⬛',
+        '🟧🟧⬛⬛⬛',
+        '⬛⬛⬛⬛⬛',
+        '⬛⬛⬛⬛⬛',
+      ].join('\n')
+    );
+  });
+
+  void it('formats share comments with line-by-line spoiler markup or score-only mode', () => {
+    const grid = buildShareGrid({ level: LEVEL_3 });
+    const withSpoiler = buildShareCommentText({
+      challengeNumber: 4,
+      levelNumber: 3,
+      moves: 12,
+      grid,
+      includeGrid: true,
+      useSpoilerMarkup: true,
+    });
+    assert.equal(
+      withSpoiler,
+      [
+        'Tiny Tidy Daily #4 · L3 · 12 moves',
+        '',
+        '>!🟨🟨🟨🟧🟧🟪!<',
+        '>!🟥🟥🟨🟧🟧🟪!<',
+        '>!🟥🟩🟩🟫🟫🟫!<',
+        '>!🟦🟦🟩🟫🟫🟫!<',
+      ].join('\n')
+    );
+
+    const scoreOnly = buildShareCommentText({
+      challengeNumber: 4,
+      levelNumber: 3,
+      moves: 12,
+      grid,
+      includeGrid: false,
+      useSpoilerMarkup: true,
+    });
+    assert.equal(scoreOnly, 'Tiny Tidy Daily #4 · L3 · 12 moves');
+  });
+});
+
+void describe('Pure idempotent updateStreak, flair milestones, and leaderboard composite scores', () => {
+  void it('handles first day, consecutive next day, and preserves best across a skipped day', () => {
+    const day1 = updateStreak(INITIAL_STREAK_STATE, '2026-12-01');
+    assert.deepEqual(day1, {
+      current: 1,
+      best: 1,
+      lastSolvedDay: '2026-12-01',
+    });
+
+    const day2 = updateStreak(day1, '2026-12-02');
+    assert.deepEqual(day2, {
+      current: 2,
+      best: 2,
+      lastSolvedDay: '2026-12-02',
+    });
+
+    const day3 = updateStreak(day2, '2026-12-03');
+    assert.deepEqual(day3, {
+      current: 3,
+      best: 3,
+      lastSolvedDay: '2026-12-03',
+    });
+
+    // Skipped Dec 4 -> solved Dec 5 resets current to 1 but keeps best = 3
+    const afterGap = updateStreak(day3, '2026-12-05');
+    assert.deepEqual(afterGap, {
+      current: 1,
+      best: 3,
+      lastSolvedDay: '2026-12-05',
+    });
+  });
+
+  void it('is idempotent for repeated solves or double clicks on the same UTC day', () => {
+    const day1 = updateStreak(INITIAL_STREAK_STATE, '2026-12-03');
+    const sameDaySecondSolve = updateStreak(day1, '2026-12-03');
+    const sameDayThirdSolve = updateStreak(sameDaySecondSolve, '2026-12-03');
+
+    assert.deepEqual(sameDaySecondSolve, day1);
+    assert.deepEqual(sameDayThirdSolve, day1);
+    assert.equal(sameDayThirdSolve.current, 1);
+    assert.equal(sameDayThirdSolve.best, 1);
+  });
+
+  void it('transitions accurately across month-end, leap day, and year-end boundaries', () => {
+    const janEnd = { current: 4, best: 4, lastSolvedDay: '2026-01-31' };
+    const febStart = updateStreak(janEnd, '2026-02-01');
+    assert.deepEqual(febStart, {
+      current: 5,
+      best: 5,
+      lastSolvedDay: '2026-02-01',
+    });
+
+    const leapDay = { current: 2, best: 5, lastSolvedDay: '2024-02-29' };
+    const marchStart = updateStreak(leapDay, '2024-03-01');
+    assert.deepEqual(marchStart, {
+      current: 3,
+      best: 5,
+      lastSolvedDay: '2024-03-01',
+    });
+
+    const decEnd = { current: 10, best: 10, lastSolvedDay: '2026-12-31' };
+    const newYear = updateStreak(decEnd, '2027-01-01');
+    assert.deepEqual(newYear, {
+      current: 11,
+      best: 11,
+      lastSolvedDay: '2027-01-01',
+    });
+
+    // Effective streak stays alive on New Year's Day before solving, resets to 0 after missing Jan 1
+    assert.equal(getEffectiveStreakState(decEnd, '2027-01-01').current, 10);
+    assert.equal(getEffectiveStreakState(decEnd, '2027-01-02').current, 0);
+    assert.equal(getEffectiveStreakState(decEnd, '2027-01-02').best, 10);
+  });
+
+  void it('computes streak flair badges and milestone titles at 3, 7, and 30 days', () => {
+    assert.equal(getStreakFlair(0), null);
+    assert.equal(getStreakFlair(2)?.text, '🐱 2-day streak');
+    assert.equal(getStreakFlair(2)?.title, null);
+    assert.equal(getStreakFlair(3)?.title, 'Cozy Tidier');
+    assert.equal(getStreakFlair(7)?.text, '🐱 7-day streak · Purr Master');
+    assert.equal(getStreakFlair(30)?.title, 'Cat Whisperer');
+  });
+
+  void it('encodes and decodes leaderboard composite scores with fewest moves first and earliest tie-break', () => {
+    const tEarly = Date.UTC(2026, 11, 3, 8, 0, 0);
+    const tLate = Date.UTC(2026, 11, 3, 9, 30, 15);
+
+    const fastEarly = encodeLeaderboardScore(6, tEarly);
+    const fastLate = encodeLeaderboardScore(6, tLate);
+    const slowEarly = encodeLeaderboardScore(7, tEarly);
+
+    assert.equal(Number.isSafeInteger(fastEarly), true);
+    assert.equal(Number.isSafeInteger(fastLate), true);
+    assert.equal(fastEarly < fastLate, true);
+    assert.equal(fastLate < slowEarly, true);
+
+    assert.deepEqual(decodeLeaderboardScore(fastLate), {
+      moves: 6,
+      timestamp: tLate,
+    });
+  });
+});
+
+void describe('findTouchingNeighborPairs orthogonal cat adjacency detection', () => {
+  void it('detects orthogonal neighbor pairs with canonical keys and midpoints while ignoring separated cats', () => {
+    const separated = findTouchingNeighborPairs(LEVEL_1, [
+      { itemId: 'hoodie', position: { x: 0, y: 0 }, rotation: 0 }, // occupies (0..1, 0..1)
+      { itemId: 'charger', position: { x: 3, y: 0 }, rotation: 0 }, // occupies (3..4, 0) - gap at x=2
+      { itemId: 'phone', position: { x: 2, y: 2 }, rotation: 0 }, // occupies (2..3, 2) - diagonal only to both
+    ]);
+    assert.equal(separated.length, 0);
+
+    const touching = findTouchingNeighborPairs(LEVEL_1, [
+      { itemId: 'hoodie', position: { x: 0, y: 0 }, rotation: 0 }, // occupies (0..1, 0..1)
+      { itemId: 'charger', position: { x: 2, y: 0 }, rotation: 0 }, // touches hoodie at x=2, y=0..1 -> midpoint (2, 0.5)
+    ]);
+    assert.equal(touching.length, 1);
+    assert.deepEqual(touching[0], {
+      pairKey: 'charger::hoodie',
+      itemIdA: 'charger',
+      itemIdB: 'hoodie',
+      midpointX: 2,
+      midpointY: 0.5,
+    });
+  });
+
+  void it('returns distinct pairs across a full solved Level 1 board', () => {
+    const pairs = findTouchingNeighborPairs(
+      LEVEL_1,
+      solutionEntriesToPlacedItems(LEVEL_1.solution)
+    );
+    const keys = pairs.map((p) => p.pairKey);
+    assert.equal(new Set(keys).size, pairs.length);
+    assert.ok(pairs.length >= 6);
+  });
+});
+
+
+

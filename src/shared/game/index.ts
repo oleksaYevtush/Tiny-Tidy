@@ -7,3 +7,8 @@ export * from './packingLogic.ts';
 export * from './scoring.ts';
 export * from './dailyChallenge.ts';
 export * from './validation.ts';
+export * from './shareGrid.ts';
+export * from './streak.ts';
+export * from './leaderboard.ts';
+export * from './neighbors.ts';
+

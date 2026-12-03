@@ -74,3 +74,49 @@ export const playVictorySound = (enabled: boolean): void => {
     playTone(enabled, note, 0.16, 'triangle', 0.1, index * 0.09);
   });
 };
+
+/**
+ * Quiet Web Audio finale cue: a gentle synthesized latch click followed by
+ * a warm low-frequency cat purr pulse, respecting the sound toggle.
+ */
+export const playFinalePurrSound = (enabled: boolean): void => {
+  if (!enabled) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    // Soft wooden latch click when lid settles
+    playTone(true, 330, 0.045, 'triangle', 0.05, 0.36);
+
+    // Gentle low-frequency purr envelope (~110Hz + harmonic)
+    const startTime = ctx.currentTime + 0.55;
+    const duration = 0.85;
+    const osc = ctx.createOscillator();
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    const masterGain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(108, startTime);
+
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(22, startTime);
+    lfoGain.gain.setValueAtTime(0.018, startTime);
+
+    masterGain.gain.setValueAtTime(0.0001, startTime);
+    masterGain.gain.linearRampToValueAtTime(0.036, startTime + 0.18);
+    masterGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    lfo.connect(lfoGain);
+    lfoGain.connect(masterGain.gain);
+    osc.connect(masterGain);
+    masterGain.connect(ctx.destination);
+
+    osc.start(startTime);
+    lfo.start(startTime);
+    osc.stop(startTime + duration + 0.03);
+    lfo.stop(startTime + duration + 0.03);
+  } catch {
+    // Ignore audio errors in restricted embedded webviews
+  }
+};

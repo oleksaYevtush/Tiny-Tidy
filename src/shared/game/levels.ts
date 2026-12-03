@@ -4,8 +4,8 @@ import type { LevelConfig } from './types.ts';
 export const LEVEL_1: LevelConfig = {
   id: 'weekend-getaway',
   number: 1,
-  title: 'Weekend Getaway',
-  subtitle: 'Carry-on 5×4',
+  title: 'Attic Cat Nap',
+  subtitle: 'Walnut Crate 5×4',
   cols: 5,
   rows: 4,
   items: LEVEL_1_ITEMS,
@@ -22,8 +22,8 @@ export const LEVEL_1: LevelConfig = {
 export const LEVEL_2: LevelConfig = {
   id: 'cozy-cabin-trip',
   number: 2,
-  title: 'Cozy Cabin Trip',
-  subtitle: 'Weekender 5×5',
+  title: 'Cozy Kitty Loft',
+  subtitle: 'Oak Chest 5×5',
   cols: 5,
   rows: 5,
   items: LEVEL_2_ITEMS,
@@ -41,8 +41,8 @@ export const LEVEL_2: LevelConfig = {
 export const LEVEL_3: LevelConfig = {
   id: 'sunny-city-break',
   number: 3,
-  title: 'Sunny City Break',
-  subtitle: 'Cabin Case 6×4',
+  title: 'Midnight Purr Den',
+  subtitle: 'Collector Box 6×4',
   cols: 6,
   rows: 4,
   items: LEVEL_3_ITEMS,

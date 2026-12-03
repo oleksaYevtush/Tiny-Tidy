@@ -23,25 +23,38 @@ export const DraggableItem = ({
   previewValid,
   layerRef,
 }: DraggableItemProps) => {
-  let ringClass = 'drop-shadow-[4px_4px_0_rgba(45,53,72,0.45)]';
+  let ringClass = '';
   if (previewValid === true) {
-    ringClass = 'drop-shadow-[0_0_0_2px_#2D3548]';
+    ringClass = 'drop-shadow-[0_0_0_2px_#7BA58F]';
   } else if (previewValid === false) {
-    ringClass = 'drop-shadow-[0_0_0_2px_#D95F76]';
+    ringClass = 'drop-shadow-[0_0_0_2px_#D95F59]';
   }
 
   return (
     <div
       ref={layerRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-50 p-0.5 will-change-transform ${ringClass}`}
+      className="pointer-events-none fixed left-0 top-0 z-50 p-0.5 will-change-transform"
       style={{
         width: `${widthPx}px`,
         height: `${heightPx}px`,
-        transform: `translate3d(${initialX}px, ${initialY}px, 0) scale(1.04)`,
+        transform: `translate3d(${Math.round(initialX)}px, ${Math.round(initialY)}px, 0)`,
       }}
     >
-      <ItemSprite item={item} rotation={rotation} />
+      {/* Crisp pixel drop shadow underneath picked cat */}
+      <div
+        className="absolute inset-1 bg-[#1A110C] opacity-45"
+        style={{ transform: 'translate3d(2px, 4px, 0)' }}
+      />
+      {/* Picked cat lifted cleanly by integer -2px vertically */}
+      <div
+        className={`relative w-full h-full ${ringClass}`}
+        style={{
+          transform: 'translate3d(0, -2px, 0)',
+        }}
+      >
+        <ItemSprite item={item} rotation={rotation} animateIdle={false} />
+      </div>
     </div>
   );
 };

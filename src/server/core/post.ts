@@ -1,4 +1,4 @@
-import { reddit } from '@devvit/web/server';
+import { reddit } from '../devvitMock';
 
 export const createPost = async () => {
   return await reddit.submitCustomPost({

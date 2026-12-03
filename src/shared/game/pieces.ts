@@ -7,7 +7,7 @@ import type { GameItem } from './types.ts';
 export const LEVEL_1_ITEMS: readonly GameItem[] = [
   {
     id: 'hoodie',
-    name: 'Hoodie',
+    name: 'Ginger Cat',
     spriteId: 'hoodie',
     colorToken: 'rose',
     baseCells: [
@@ -19,7 +19,7 @@ export const LEVEL_1_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'book',
-    name: 'Book',
+    name: 'Calico Loaf',
     spriteId: 'book',
     colorToken: 'lavender',
     baseCells: [
@@ -33,7 +33,7 @@ export const LEVEL_1_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'charger',
-    name: 'Charger',
+    name: 'Tuxedo Kitty',
     spriteId: 'charger',
     colorToken: 'cream',
     baseCells: [
@@ -43,7 +43,7 @@ export const LEVEL_1_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'socks',
-    name: 'Socks',
+    name: 'Siamese Cat',
     spriteId: 'socks',
     colorToken: 'sage',
     baseCells: [
@@ -54,7 +54,7 @@ export const LEVEL_1_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'toiletry-pouch',
-    name: 'Toiletry Pouch',
+    name: 'Potted Cat',
     spriteId: 'toiletry-pouch',
     colorToken: 'rose',
     baseCells: [
@@ -65,7 +65,7 @@ export const LEVEL_1_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'phone',
-    name: 'Phone',
+    name: 'Dreamy Kitty',
     spriteId: 'phone',
     colorToken: 'midnight',
     baseCells: [
@@ -76,12 +76,12 @@ export const LEVEL_1_ITEMS: readonly GameItem[] = [
 ];
 
 /**
- * Level 2 ("Cozy Cabin Trip") items for a 5x5 suitcase (25 cells total).
+ * Level 2 ("Cozy Kitty Loft") items for a 5x5 chest (25 cells total).
  */
 export const LEVEL_2_ITEMS: readonly GameItem[] = [
   {
     id: 'hoodie',
-    name: 'Hoodie',
+    name: 'Ginger Cat',
     spriteId: 'hoodie',
     colorToken: 'rose',
     baseCells: [
@@ -93,7 +93,7 @@ export const LEVEL_2_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'book',
-    name: 'Book',
+    name: 'Calico Loaf',
     spriteId: 'book',
     colorToken: 'lavender',
     baseCells: [
@@ -107,7 +107,7 @@ export const LEVEL_2_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'slippers',
-    name: 'Slippers',
+    name: 'Quilt Cat',
     spriteId: 'slippers',
     colorToken: 'rose',
     baseCells: [
@@ -119,7 +119,7 @@ export const LEVEL_2_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'camera',
-    name: 'Camera',
+    name: 'Marmalade Cat',
     spriteId: 'camera',
     colorToken: 'midnight',
     baseCells: [
@@ -130,7 +130,7 @@ export const LEVEL_2_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'tea-tin',
-    name: 'Tea & Mug',
+    name: 'Basket Cat',
     spriteId: 'tea-tin',
     colorToken: 'sage',
     baseCells: [
@@ -141,7 +141,7 @@ export const LEVEL_2_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'snacks',
-    name: 'Snacks',
+    name: 'Teacup Kitty',
     spriteId: 'snacks',
     colorToken: 'cream',
     baseCells: [
@@ -152,7 +152,7 @@ export const LEVEL_2_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'passport',
-    name: 'Passport',
+    name: 'Ash Kitty',
     spriteId: 'passport',
     colorToken: 'midnight',
     baseCells: [
@@ -163,12 +163,12 @@ export const LEVEL_2_ITEMS: readonly GameItem[] = [
 ];
 
 /**
- * Level 3 ("Sunny City Break") items for a 6x4 suitcase (24 cells total).
+ * Level 3 ("Midnight Purr Den") items for a 6x4 box (24 cells total).
  */
 export const LEVEL_3_ITEMS: readonly GameItem[] = [
   {
     id: 'sunglasses',
-    name: 'Sunglasses',
+    name: 'Stretch Tabby',
     spriteId: 'sunglasses',
     colorToken: 'sage',
     baseCells: [
@@ -180,7 +180,7 @@ export const LEVEL_3_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'hoodie',
-    name: 'Hoodie',
+    name: 'Ginger Cat',
     spriteId: 'hoodie',
     colorToken: 'rose',
     baseCells: [
@@ -192,7 +192,7 @@ export const LEVEL_3_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'phone',
-    name: 'Phone',
+    name: 'Dreamy Kitty',
     spriteId: 'phone',
     colorToken: 'midnight',
     baseCells: [
@@ -202,7 +202,7 @@ export const LEVEL_3_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'camera',
-    name: 'Camera',
+    name: 'Marmalade Cat',
     spriteId: 'camera',
     colorToken: 'cream',
     baseCells: [
@@ -213,7 +213,7 @@ export const LEVEL_3_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'toiletry-pouch',
-    name: 'Toiletry Pouch',
+    name: 'Potted Cat',
     spriteId: 'toiletry-pouch',
     colorToken: 'rose',
     baseCells: [
@@ -224,7 +224,7 @@ export const LEVEL_3_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'book',
-    name: 'Book',
+    name: 'Calico Loaf',
     spriteId: 'book',
     colorToken: 'lavender',
     baseCells: [
@@ -238,7 +238,7 @@ export const LEVEL_3_ITEMS: readonly GameItem[] = [
   },
   {
     id: 'charger',
-    name: 'Charger',
+    name: 'Tuxedo Kitty',
     spriteId: 'charger',
     colorToken: 'cream',
     baseCells: [
