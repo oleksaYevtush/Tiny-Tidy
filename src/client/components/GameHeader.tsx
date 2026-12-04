@@ -70,7 +70,7 @@ export const GameHeader = ({
                 Tiny Tidy
               </h1>
               <PixelSparkle className="hidden sm:block w-3 h-3 shrink-0" />
-              <span aria-hidden="true" className="text-[#E8D7BC]/60">
+              <span aria-hidden="true" className="hidden min-[340px]:inline text-[#E8D7BC]/60">
                 ·
               </span>
               <span className="text-[11px] sm:text-xs font-bold text-[#FFE394] whitespace-nowrap tabular-nums">

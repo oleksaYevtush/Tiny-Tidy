@@ -246,7 +246,7 @@ export const ResultCard = ({
       <div
         ref={cardRef}
         onKeyDown={handleCardKeyDown}
-        className={`craft-wall-mat relative w-full max-w-[clamp(18.5rem,92vw,25rem)] my-auto rounded-2xl p-2.5 sm:p-3 text-center ${
+        className={`craft-wall-mat relative w-full max-w-[25rem] my-auto rounded-2xl p-2.5 sm:p-3 text-center ${
           alreadySolvedToday ? '' : 'animate-pixel-pop'
         }`}
       >
@@ -268,8 +268,8 @@ export const ResultCard = ({
             </button>
 
           {/* Header metadata + flair badge (zero-pill clean typography) */}
-          <div className="w-full min-w-0 flex flex-col items-center gap-0.5 px-10">
-            <p className="text-[11px] sm:text-xs font-bold text-[#FFE394] tabular-nums whitespace-nowrap">
+          <div className="w-full min-w-0 flex flex-col items-center gap-0.5 px-12">
+            <p className="text-[10px] sm:text-xs font-bold text-[#FFE394] tabular-nums leading-tight">
               Tiny Tidy · Daily #{challengeNumber} · L{level.number}
             </p>
           <h2
@@ -371,14 +371,14 @@ export const ResultCard = ({
           </button>
         </div>
 
-        {/* Content panel: fixed compact height so 360x640 viewport never scrolls */}
+        {/* Content panel: tall enough for 5-row Level 2 grid without clipping */}
         {activeTab === 'crate' ? (
           <div
-            className="pixel-panel-sm w-full h-[104px] py-1.5 px-3 flex flex-col items-center justify-center"
+            className="pixel-panel-sm rounded-lg w-full min-h-[120px] py-2 px-3 flex flex-col items-center justify-center"
             aria-label="Mini solved crate grid"
           >
             <pre
-              className={`font-mono text-base sm:text-lg leading-[1.12] tracking-[0.06em] select-text ${
+              className={`font-mono text-base sm:text-lg leading-[1.1] tracking-[0.06em] select-text ${
                 scoreOnly ? 'opacity-45' : ''
               }`}
             >
@@ -387,7 +387,7 @@ export const ResultCard = ({
           </div>
         ) : (
           <div
-            className="pixel-panel-sm w-full h-[104px] px-2.5 py-1.5 flex flex-col justify-between text-left"
+            className="pixel-panel-sm rounded-lg w-full h-[128px] px-2.5 py-2 flex flex-col justify-between text-left"
             aria-label="Daily level leaderboard"
           >
             {leaderboard.topEntries.length === 0 ? (
@@ -430,7 +430,7 @@ export const ResultCard = ({
         )}
 
         {/* Spoiler control */}
-        <label className="flex items-center justify-center gap-2 text-[11px] font-semibold text-[#E8D7BC] cursor-pointer select-none">
+        <label className="min-h-[36px] flex items-center justify-center gap-2 text-[11px] font-semibold text-[#E8D7BC] cursor-pointer select-none">
           <input
             type="checkbox"
             checked={scoreOnly}

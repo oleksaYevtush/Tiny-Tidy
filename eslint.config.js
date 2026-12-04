@@ -9,12 +9,12 @@ export default defineConfig([
   tseslint.configs.recommended,
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
-    files: ['src/server/**/*.{ts,tsx,mjs,cjs,js}'],
+    files: ['src/server/**/*.{ts,tsx,mjs,cjs,js}', 'api/**/*.{ts,mjs,cjs,js}'],
     languageOptions: {
       ecmaVersion: 2023,
       globals: globals.node,
       parserOptions: {
-        project: ['./tools/tsconfig.server.json'],
+        project: ['./tools/tsconfig.server.json', './tools/tsconfig.api.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },

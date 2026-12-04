@@ -10,7 +10,7 @@
     "dev": "tsx src/server/index.ts",
     "start": "NODE_ENV=production tsx src/server/index.ts",
     "launch": "npm run deploy && devvit publish",
-    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" \"api/**/*.ts\"",
     "login": "devvit login",
     "prettier": "prettier --write .",
     "test:types": "tsc --build",
@@ -42,7 +42,7 @@
     "globals": "17.15.0",
     "prettier": "3.10.1",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
+    "typescript": "6.0.3",
     "typescript-eslint": "8.72.2",
     "vite": "8.4.1"
   }

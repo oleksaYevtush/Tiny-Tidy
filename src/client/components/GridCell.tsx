@@ -42,6 +42,8 @@ export const GridCell = ({
     <button
       type="button"
       data-grid-cell="true"
+      data-cell-x={x}
+      data-cell-y={y}
       onClick={onCellClick ? () => onCellClick(x, y) : undefined}
       onFocus={onCellFocus ? () => onCellFocus(x, y) : undefined}
       aria-label={`Crate cell column ${x + 1} row ${y + 1}${

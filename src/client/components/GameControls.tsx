@@ -1,4 +1,3 @@
-import { PawButtonIcon } from './CozyDecor.tsx';
 import {
   HintIcon,
   ResetIcon,
@@ -78,7 +77,7 @@ export const GameControls = ({
               {showRotateHint && (
                 <div
                   role="status"
-                  className="animate-pixel-pop rounded-xl absolute bottom-full left-0 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#6AA9BE] text-[#FAF0DC] text-[11px] font-bold max-w-[calc(100vw-2rem)] sm:whitespace-nowrap shadow-[3px_3px_0_#1A110C]"
+                  className="animate-pixel-pop rounded-xl absolute bottom-full left-0 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#6AA9BE] text-[#FAF0DC] text-[11px] font-bold w-max max-w-[min(17rem,calc(100vw-2rem))] shadow-[3px_3px_0_#1A110C]"
                 >
                   <span>Try Rotate (R) or 2×Tap cat</span>
                   {onDismissRotateHint && (
@@ -98,10 +97,9 @@ export const GameControls = ({
                 onClick={onRotate}
                 disabled={!canRotate}
                 aria-label="Rotate selected cat 90 degrees (shortcut R)"
-                className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-2 bg-[#C8844B] sm:bg-[#D79D66] hover:bg-[#E4AD77] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+                className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 bg-[#D79D66] hover:bg-[#E4AD77] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
               >
-                <PawButtonIcon className="w-3.5 h-3.5 sm:hidden shrink-0" />
-                <RotateIcon className="hidden sm:block w-4 h-4 shrink-0" />
+                <RotateIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>Rotate</span>
               </button>
             </div>
@@ -120,7 +118,7 @@ export const GameControls = ({
                 {showHintTooltip && !showRotateHint && (
                   <div
                     role="status"
-                    className="animate-pixel-pop rounded-xl absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#F4B856] text-[#FAF0DC] text-[11px] font-bold max-w-[calc(100vw-2rem)] sm:whitespace-nowrap shadow-[3px_3px_0_#1A110C]"
+                    className="animate-pixel-pop rounded-xl absolute bottom-full -left-14 sm:left-1/2 sm:-translate-x-1/2 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#F4B856] text-[#FAF0DC] text-[11px] font-bold w-max max-w-[min(17rem,calc(100vw-2rem))] shadow-[3px_3px_0_#1A110C]"
                   >
                     <span>Stuck? Places 1 cat for you</span>
                     {onDismissHintTooltip && (
@@ -139,9 +137,9 @@ export const GameControls = ({
                   type="button"
                   onClick={onHint}
                   aria-label="Show packing hint (places one cat)"
-                  className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#E9B57D] sm:bg-[#F4B856] hover:bg-[#FFCA6C] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0DC]"
+                  className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#F4B856] hover:bg-[#FFCA6C] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0DC]"
                 >
-                  <HintIcon className="w-4 h-4 shrink-0" />
+                  <HintIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span>Hint</span>
                 </button>
               </div>
@@ -152,10 +150,9 @@ export const GameControls = ({
               onClick={onUndo}
               disabled={!canUndo}
               aria-label="Undo last move (shortcut Z)"
-              className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-2 bg-[#42271D] hover:bg-[#523124] text-[#FAF0DC] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+              className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 bg-[#42271D] hover:bg-[#523124] text-[#FAF0DC] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
             >
-              <PawButtonIcon className="w-3.5 h-3.5 sm:hidden shrink-0" />
-              <UndoIcon className="hidden sm:block w-4 h-4 shrink-0" />
+              <UndoIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>Undo</span>
             </button>
 
@@ -165,7 +162,7 @@ export const GameControls = ({
               aria-label="Reset crate"
               className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 bg-[#D79D66] hover:bg-[#E4AD77] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
             >
-              <ResetIcon className="w-4 h-4 shrink-0" />
+              <ResetIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span className="hidden sm:inline">Reset</span>
             </button>
           </div>
@@ -194,7 +191,7 @@ export const GameControls = ({
       <p
         role="status"
         aria-live="polite"
-        className="text-[10px] sm:text-xs font-medium text-[#FAF0DC] truncate sm:whitespace-normal bg-[#382116]/90 rounded-lg px-2 py-0.5 border border-[#1A110C]/70"
+        className="text-[11px] sm:text-xs font-medium text-[#FAF0DC] leading-snug bg-[#382116]/90 rounded-lg px-2.5 py-1 border border-[#1A110C]/70"
       >
         {isSolved
           ? 'Level complete! Click Play again to replay or pick another level above.'

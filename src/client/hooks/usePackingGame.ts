@@ -213,7 +213,9 @@ export const usePackingGame = ({
   const [failedPlacements, setFailedPlacements] = useState(0);
 
   const dragSessionRef = useRef<DragSession | null>(null);
-  const suppressClickRef = useRef(false);
+  const suppressItemClickRef = useRef(false);
+  const suppressCellClickRef = useRef(false);
+  const suppressTimerRef = useRef<number | null>(null);
   const hintTimeoutRef = useRef<number | null>(null);
   const placedPulseTimeoutRef = useRef<number | null>(null);
   const meowTimeoutsRef = useRef<Set<number>>(new Set());
@@ -325,6 +327,9 @@ export const usePackingGame = ({
     const activeMeowTimeouts = meowTimeoutsRef.current;
     const activeHeartTimeouts = neighborHeartTimeoutsRef.current;
     return () => {
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+      }
       if (hintTimeoutRef.current !== null) {
         window.clearTimeout(hintTimeoutRef.current);
       }
@@ -598,6 +603,8 @@ export const usePackingGame = ({
       if (e.button !== 0 && e.pointerType === 'mouse') {
         return;
       }
+      suppressItemClickRef.current = false;
+      suppressCellClickRef.current = false;
       onFirstInteractionRef.current?.();
 
       const gridEl = gridRef.current;
@@ -703,7 +710,8 @@ export const usePackingGame = ({
           return;
         }
         session.hasMoved = true;
-        suppressClickRef.current = true;
+        suppressItemClickRef.current = true;
+        suppressCellClickRef.current = true;
         keyboardCursorRef.current = null;
         setKeyboardCursor(null);
         playPickupSound(soundEnabledRef.current);
@@ -795,25 +803,40 @@ export const usePackingGame = ({
         now - prevTap.timestamp <= DOUBLE_TAP_WINDOW_MS
       ) {
         lastTapRef.current = null;
-        setGameState((prev) => ({
-          ...prev,
+        const selectedNext = {
+          ...gameStateRef.current,
           selectedItemId: item.id,
-        }));
+        };
+        gameStateRef.current = selectedNext;
+        setGameState(selectedNext);
         rotateItemById(item.id);
         return;
       }
 
       lastTapRef.current = { itemId: item.id, timestamp: now };
-      setGameState((prev) => ({
-        ...prev,
+      const selectedNext = {
+        ...gameStateRef.current,
         selectedItemId: item.id,
-      }));
+      };
+      gameStateRef.current = selectedNext;
+      setGameState(selectedNext);
       setStatusMessage(
         `Selected ${item.name}. Tap a crate cell or double-tap to rotate.`
       );
     },
     [rotateItemById]
   );
+
+  const scheduleSuppressReset = useCallback((delayMs = 350) => {
+    if (suppressTimerRef.current !== null) {
+      window.clearTimeout(suppressTimerRef.current);
+    }
+    suppressTimerRef.current = window.setTimeout(() => {
+      suppressTimerRef.current = null;
+      suppressItemClickRef.current = false;
+      suppressCellClickRef.current = false;
+    }, delayMs);
+  }, []);
 
   const handlePointerUp = useCallback(
     (e: ReactPointerEvent<HTMLElement>) => {
@@ -825,13 +848,14 @@ export const usePackingGame = ({
 
       if (!session.hasMoved) {
         endDragSession();
-        suppressClickRef.current = true;
+        suppressItemClickRef.current = true;
         handleTapOnItem(session.item);
-        window.setTimeout(() => {
-          suppressClickRef.current = false;
-        }, 0);
+        scheduleSuppressReset(350);
         return;
       }
+
+      suppressItemClickRef.current = true;
+      suppressCellClickRef.current = true;
 
       const currentPreview = computeBoardPreview(session, e.clientX, e.clientY);
       const invRect = inventoryRef.current?.getBoundingClientRect();
@@ -892,9 +916,7 @@ export const usePackingGame = ({
       }
 
       endDragSession();
-      window.setTimeout(() => {
-        suppressClickRef.current = false;
-      }, 0);
+      scheduleSuppressReset(60);
     },
     [
       clearTransientAnimationTimers,
@@ -905,6 +927,7 @@ export const usePackingGame = ({
       inventoryRef,
       level,
       pruneShownPairsForBoard,
+      scheduleSuppressReset,
     ]
   );
 
@@ -913,21 +936,27 @@ export const usePackingGame = ({
       const session = dragSessionRef.current;
       if (!session || session.pointerId !== e.pointerId) return;
       endDragSession();
-      suppressClickRef.current = false;
+      suppressItemClickRef.current = false;
+      suppressCellClickRef.current = false;
     },
     [endDragSession]
   );
 
   const handleSelectItem = useCallback(
     (itemId: string) => {
-      if (suppressClickRef.current) return;
+      if (suppressItemClickRef.current) {
+        suppressItemClickRef.current = false;
+        return;
+      }
       if (isPuzzleComplete(level, gameStateRef.current.placedItems)) return;
       onFirstInteractionRef.current?.();
       const item = findItemById(level.items, itemId);
-      setGameState((prev) => ({
-        ...prev,
+      const selectedNext = {
+        ...gameStateRef.current,
         selectedItemId: itemId,
-      }));
+      };
+      gameStateRef.current = selectedNext;
+      setGameState(selectedNext);
       if (item) {
         const placed = gameStateRef.current.placedItems.find(
           (p) => p.itemId === itemId
@@ -974,7 +1003,10 @@ export const usePackingGame = ({
 
   const handleCellClick = useCallback(
     (x: number, y: number) => {
-      if (suppressClickRef.current) return;
+      if (suppressCellClickRef.current) {
+        suppressCellClickRef.current = false;
+        return;
+      }
       const current = gameStateRef.current;
       if (isPuzzleComplete(level, current.placedItems)) return;
       onFirstInteractionRef.current?.();
@@ -1274,9 +1306,17 @@ export const usePackingGame = ({
           return;
         }
 
-        // On grid cell button, let native click fire handleCellClick unless cursor differs
+        // On grid cell button, let native click fire handleCellClick unless keyboard cursor differs
         if (isGridCell) {
-          return;
+          const cellX = Number(active.dataset.cellX);
+          const cellY = Number(active.dataset.cellY);
+          const cursorPos = keyboardCursorRef.current;
+          if (
+            !cursorPos ||
+            (cursorPos.x === cellX && cursorPos.y === cellY)
+          ) {
+            return;
+          }
         }
 
         const current = gameStateRef.current;

@@ -82,7 +82,7 @@ export const ItemInventory = ({
         </span>
       </div>
 
-      <div className="grid grid-cols-2 min-[340px]:grid-cols-3 md:grid-cols-3 lg:grid-cols-2 gap-1.5 sm:gap-2">
+      <div className="tray-cards-grid grid grid-cols-2 min-[340px]:grid-cols-3 gap-1.5 sm:gap-2">
         {items.map((item) => {
           const placed = placedMap.get(item.id);
           const isPacked = placed !== undefined;
@@ -145,7 +145,7 @@ export const ItemInventory = ({
                       : 'bg-[#4B2B1B]'
                 }`}
               >
-                <div className="relative w-9 h-6 sm:w-12 sm:h-9 lg:w-14 lg:h-10 flex items-center justify-center">
+                <div className="relative w-10 h-7 sm:w-12 sm:h-9 lg:w-14 lg:h-10 flex items-center justify-center">
                   {isSelected && (
                     <div
                       aria-hidden="true"
@@ -154,21 +154,12 @@ export const ItemInventory = ({
                     />
                   )}
                   <div
-                    className="relative max-w-full max-h-full"
-                    style={{
-                      aspectRatio: `${bounds.width} / ${bounds.height}`,
-                      width:
-                        bounds.width >= bounds.height
-                          ? '100%'
-                          : `${(bounds.width / bounds.height) * 85}%`,
-                      height:
-                        bounds.height > bounds.width
-                          ? '100%'
-                          : `${(bounds.height / bounds.width) * 85}%`,
-                      transform: isSelected
-                        ? 'translate3d(0, -2px, 0)'
-                        : undefined,
-                    }}
+                    className="relative w-full h-full flex items-center justify-center"
+                    style={
+                      isSelected
+                        ? { transform: 'translate3d(0, -2px, 0)' }
+                        : undefined
+                    }
                   >
                     <ItemSprite
                       item={item}

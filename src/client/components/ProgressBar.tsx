@@ -15,7 +15,7 @@ export const ProgressBar = ({
 
   return (
     <div
-      className="flex flex-col gap-0.5 min-w-[112px] sm:min-w-[136px]"
+      className="flex flex-col gap-0.5 min-w-[104px] sm:min-w-[136px]"
       aria-label={`Packing progress: ${packedCount} of ${totalItems} cats packed, ${pct}% of crate filled`}
     >
       <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#FAF0DC] tabular-nums leading-none">

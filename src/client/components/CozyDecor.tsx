@@ -24,7 +24,7 @@ const PixelPropImg = ({ src, alt = '', className = '' }: SpriteImgProps) => {
   );
 };
 
-/* --- User-Provided Pixel Art PNG Sprites (cleanly separated from baked checkerboards, aspect-ratio locked) --- */
+/* --- Cozy Pixel Art PNG Sprites (aspect-ratio locked) --- */
 
 export const SleepingOrangeCatImg = ({ className = 'w-full' }: DecorProps) => (
   <PixelPropImg src="/assets/sprites/user_cat_orange.png" className={className} />

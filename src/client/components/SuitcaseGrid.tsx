@@ -1,4 +1,8 @@
-import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
+import type {
+  CSSProperties,
+  PointerEvent as ReactPointerEvent,
+  RefObject,
+} from 'react';
 import {
   buildBoardGrid,
   getShapeBounds,
@@ -159,30 +163,25 @@ export const SuitcaseGrid = ({
   );
   const hintKeys = new Set(hintCells.map((c) => `${c.x},${c.y}`));
 
-  const shellMaxWidthClass =
-    level.cols >= 6
-      ? 'max-w-[clamp(18.5rem,94vw,35rem)] lg:max-w-[min(100%,max(18.5rem,calc((100dvh-11.5rem)*1.12)),39rem)]'
-      : level.rows >= 5
-        ? 'max-w-[clamp(17.5rem,88vw,31rem)] lg:max-w-[min(100%,max(17.5rem,calc((100dvh-11.5rem)*0.9)),34rem)]'
-        : 'max-w-[clamp(18.5rem,94vw,33rem)] lg:max-w-[min(100%,max(18rem,calc((100dvh-11.5rem)*1.02)),37rem)]';
+  const crateRatio = level.cols >= 6 ? 1.13 : level.rows >= 5 ? 0.9 : 1.03;
+  const crateShellStyle = {
+    '--crate-ratio': String(crateRatio),
+  } as CSSProperties;
 
   return (
     <div className="flex flex-col items-center w-full">
-      {/* Unified Cozy Craft Room Frame (1:1 proportions with reference across all viewports) */}
+      {/* Unified Cozy Craft Room Frame (locked proportions across all viewports) */}
       <div
-        className={`w-full ${shellMaxWidthClass} pl-[7.5%] pr-[3%] pt-[20%] pb-1`}
+        className="crate-shell pl-[7.5%] pr-[3%] pt-[20%] pb-1"
+        style={crateShellStyle}
       >
-        <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[8.5%] pb-[8.0%]">
-          {/* Subtle top sparkle matching the reference upper sky */}
-          <PixelSparkle
-            className="pointer-events-none w-[3.2%] aspect-square absolute -top-[19%] left-[21%] opacity-90 z-25"
-          />
-
-          {/* Top overhanging wooden shelf + exact 7 user PNG props perched flush along the top */}
+        <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[9.5%] pb-[8.0%]">
+          {/* Top overhanging wooden shelf + 7 props & anchored sparkle */}
           <div
             aria-hidden="true"
             className="wood-shelf pointer-events-none absolute -top-[2.2%] -left-[1.6%] -right-[1.6%] h-[3.8%] min-h-[8px] rounded-[2px] z-25"
           >
+            <PixelSparkle className="absolute bottom-full mb-[12.5%] left-[21.5%] w-[3.2%] aspect-square opacity-90" />
             <SleepingOrangeCatImg className="absolute bottom-full translate-y-[4%] left-[4.2%] w-[22.4%]" />
             <YarnPinkImg className="absolute bottom-full translate-y-[7%] left-[27.4%] w-[11.8%]" />
             <PlantPotOneImg className="absolute bottom-full translate-y-[4%] left-[39.8%] w-[11.2%]" />
@@ -192,16 +191,16 @@ export const SuitcaseGrid = ({
             <TallPottedPlantImg className="absolute bottom-full translate-y-[4%] left-[82.4%] w-[16.6%]" />
           </div>
 
-          {/* Left & right draped Edison bulb garlands from user lamp_5516dc93.png */}
+          {/* Left & right draped Edison bulb garlands (mirrored cleanly in-place) */}
           <div aria-hidden="true" className="pointer-events-none">
-            <LampGarlandImg
-              className="absolute top-[0.5%] -left-[2.2%] w-[29%] -rotate-[12deg] origin-top-right z-20"
-              finaleActive={finaleActive}
-            />
-            <LampGarlandImg
-              className="absolute top-[0.5%] -right-[2.2%] w-[29%] -scale-x-100 rotate-[12deg] origin-top-left z-20"
-              finaleActive={finaleActive}
-            />
+            <div className="absolute top-[1%] -left-[2.2%] w-[27%] -rotate-[10deg] origin-top-right z-20">
+              <LampGarlandImg className="w-full" finaleActive={finaleActive} />
+            </div>
+            <div className="absolute top-[1%] -right-[2.2%] w-[27%] rotate-[10deg] origin-top-left z-20">
+              <div className="-scale-x-100">
+                <LampGarlandImg className="w-full" finaleActive={finaleActive} />
+              </div>
+            </div>
           </div>
 
           {/* Left protruding micro-shelves: CRT Monitor (upper) & Mouse on Books (lower) */}

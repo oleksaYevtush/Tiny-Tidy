@@ -126,7 +126,7 @@ export const App = () => {
   const [leaderboardsByLevel, setLeaderboardsByLevel] = useState<
     Readonly<Record<string, LeaderboardSnapshot>>
   >({});
-  const [userEditedLevel, setUserEditedLevel] = useState(false);
+  const userEditedLevelRef = useRef(false);
 
   const dailyChallenge = getDailyChallengeForDate(serverDateUtc);
   const dailyChallengeNumber = getDailyChallengeNumber(serverDateUtc);
@@ -150,7 +150,7 @@ export const App = () => {
         setSavedResultsByLevel(data.savedResultsByLevel);
         setSharedLevelsByLevel(data.sharedLevelsByLevel);
         setLeaderboardsByLevel(data.leaderboardsByLevel);
-        if (!userEditedLevel) {
+        if (!userEditedLevelRef.current) {
           setActiveLevelId(data.levelId);
         }
       } catch {
@@ -165,7 +165,7 @@ export const App = () => {
     return () => {
       cancelled = true;
     };
-  }, [userEditedLevel]);
+  }, []);
 
   const activeLevel = getLevelById(activeLevelId) ?? dailyChallenge.level;
   const isPlayingDaily = activeLevel.id === dailyChallenge.level.id;
@@ -179,7 +179,7 @@ export const App = () => {
   }
 
   const handleSelectLevel = (levelId: string) => {
-    setUserEditedLevel(true);
+    userEditedLevelRef.current = true;
     setActiveLevelId(levelId);
   };
 
@@ -673,7 +673,7 @@ const PackingGameView = ({
       className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] px-2 py-2 sm:px-5 sm:py-3.5 lg:px-8 flex flex-col items-center select-none"
     >
       {/* Unified Craft Room layout container across Mobile, Tablet & Desktop */}
-      <div className="relative w-full max-w-[clamp(20rem,94vw,68rem)] my-auto flex flex-col items-center gap-2 sm:gap-3 lg:gap-4">
+      <div className="relative w-full max-w-[68rem] my-auto flex flex-col items-center gap-2 sm:gap-3 lg:gap-4">
 
         <GameHeader
           levelNumber={level.number}
@@ -695,8 +695,8 @@ const PackingGameView = ({
           onOpenResults={handleOpenResultCard}
         />
 
-        <main className="w-full min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3.5 lg:gap-5 items-center">
-          <div className="min-w-0 w-full lg:col-span-7 flex flex-col items-center justify-center relative">
+        <main className="w-full min-w-0 game-stage-grid gap-2.5 sm:gap-3.5 lg:gap-5">
+          <div className="min-w-0 w-full game-stage-crate flex flex-col items-center justify-center relative">
             <SuitcaseGrid
               level={level}
               placedItems={renderedPlacedItems}
@@ -732,7 +732,7 @@ const PackingGameView = ({
             )}
           </div>
 
-          <div className="min-w-0 w-full lg:col-span-5">
+          <div className="min-w-0 w-full game-stage-tray">
             <ItemInventory
               items={level.items}
               placedItems={renderedPlacedItems}

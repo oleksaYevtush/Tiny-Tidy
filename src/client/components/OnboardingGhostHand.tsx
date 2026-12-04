@@ -61,9 +61,16 @@ export const OnboardingGhostHand = ({
       const gridRect = gridEl.getBoundingClientRect();
       if (cardRect.width <= 0 || gridRect.width <= 0) return;
 
-      const startX = Math.round(cardRect.left + cardRect.width * 0.45);
+      const maxStartX = Math.max(8, window.innerWidth - 156);
+      const startX = Math.min(
+        maxStartX,
+        Math.round(cardRect.left + cardRect.width * 0.45)
+      );
       const startY = Math.round(cardRect.top + cardRect.height * 0.45);
-      const targetX = Math.round(gridRect.left + gridRect.width * 0.25);
+      const targetX = Math.min(
+        maxStartX,
+        Math.round(gridRect.left + gridRect.width * 0.25)
+      );
       const targetY = Math.round(gridRect.top + gridRect.height * 0.35);
 
       setVector({
@@ -76,9 +83,18 @@ export const OnboardingGhostHand = ({
 
     const rafId = window.requestAnimationFrame(measure);
     window.addEventListener('resize', measure);
+    window.addEventListener('scroll', measure, { passive: true });
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      if (gridRef.current) observer.observe(gridRef.current);
+      if (inventoryRef.current) observer.observe(inventoryRef.current);
+    }
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', measure);
+      observer?.disconnect();
     };
   }, [gridRef, inventoryRef]);
 

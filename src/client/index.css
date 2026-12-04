@@ -123,6 +123,58 @@ body {
   shape-rendering: crispEdges;
 }
 
+/* Aspect- and viewport-aware game stage & crate scaling */
+.game-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.crate-shell {
+  width: 100%;
+  max-width: 32rem;
+}
+
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .crate-shell {
+    max-width: min(
+      100%,
+      max(18rem, calc((100dvh - 28rem) * var(--crate-ratio, 1.03))),
+      42rem
+    );
+  }
+
+  .tray-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .game-stage-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .game-stage-crate {
+    grid-column: span 7 / span 7;
+  }
+
+  .game-stage-tray {
+    grid-column: span 5 / span 5;
+  }
+
+  .crate-shell {
+    max-width: min(
+      100%,
+      max(15rem, calc((100dvh - 15.5rem) * var(--crate-ratio, 1.03))),
+      42rem
+    );
+  }
+
+  .tray-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @utility pixel-panel {
   background-color: var(--tt-panel);
   border: 3px solid var(--tt-ink);

@@ -74,16 +74,15 @@ export const Splash = () => {
   const hasStreak = dailyInfo.streak.available && dailyInfo.streak.current > 0;
 
   return (
-    <div className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] flex flex-col items-center justify-center px-2 sm:px-6 py-4 sm:py-6">
-      <div className="w-full max-w-[clamp(18.5rem,92vw,31rem)] pl-[7.5%] pr-[3%] pt-[20%] pb-1">
-        <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[8.5%] pb-[8.0%]">
-          <PixelSparkle className="pointer-events-none w-[3.2%] aspect-square absolute -top-[19%] left-[21%] opacity-90 z-25" />
-
-          {/* Top overhanging wooden shelf + exact 7 user PNG props */}
+    <div className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] flex flex-col items-center px-2 sm:px-6 py-4 sm:py-6">
+      <div className="w-full max-w-[31rem] my-auto pl-[7.5%] pr-[3%] pt-[20%] pb-1">
+        <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[9.5%] pb-[8.0%]">
+          {/* Top overhanging wooden shelf + 7 props & anchored sparkle */}
           <div
             aria-hidden="true"
             className="wood-shelf pointer-events-none absolute -top-[2.2%] -left-[1.6%] -right-[1.6%] h-[3.8%] min-h-[8px] rounded-[2px] z-25"
           >
+            <PixelSparkle className="absolute bottom-full mb-[12.5%] left-[21.5%] w-[3.2%] aspect-square opacity-90" />
             <SleepingOrangeCatImg className="absolute bottom-full translate-y-[4%] left-[4.2%] w-[22.4%]" />
             <YarnPinkImg className="absolute bottom-full translate-y-[7%] left-[27.4%] w-[11.8%]" />
             <PlantPotOneImg className="absolute bottom-full translate-y-[4%] left-[39.8%] w-[11.2%]" />
@@ -94,8 +93,14 @@ export const Splash = () => {
           </div>
 
           <div aria-hidden="true" className="pointer-events-none">
-            <LampGarlandImg className="absolute top-[0.5%] -left-[2.2%] w-[29%] -rotate-[12deg] origin-top-right z-20" />
-            <LampGarlandImg className="absolute top-[0.5%] -right-[2.2%] w-[29%] -scale-x-100 rotate-[12deg] origin-top-left z-20" />
+            <div className="absolute top-[1%] -left-[2.2%] w-[27%] -rotate-[10deg] origin-top-right z-20">
+              <LampGarlandImg className="w-full" />
+            </div>
+            <div className="absolute top-[1%] -right-[2.2%] w-[27%] rotate-[10deg] origin-top-left z-20">
+              <div className="-scale-x-100">
+                <LampGarlandImg className="w-full" />
+              </div>
+            </div>
           </div>
 
           <div
