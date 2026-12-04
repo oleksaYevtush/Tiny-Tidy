@@ -30,12 +30,7 @@ import {
   type PlacedItem,
 } from '../shared/game/index';
 import { DraggableItem } from './components/DraggableItem.tsx';
-import {
-  PeekingOrangeCatImg,
-  PixelSparkle,
-  SleepingOrangeFlatCatImg,
-  YarnPinkImg,
-} from './components/CozyDecor.tsx';
+import { PixelSparkle, YarnPinkImg } from './components/CozyDecor.tsx';
 import { GameControls } from './components/GameControls.tsx';
 import { GameHeader } from './components/GameHeader.tsx';
 import { ItemInventory } from './components/ItemInventory.tsx';
@@ -676,33 +671,21 @@ const PackingGameView = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
-      className="attic-backdrop relative h-dvh max-h-dvh w-full overflow-hidden text-[#FAF0DC] px-2 pt-3.5 pb-1.5 sm:px-4 sm:py-2.5 flex flex-col items-center justify-center select-none"
+      className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] px-2.5 py-2 sm:px-4 sm:py-3.5 flex flex-col items-center select-none"
     >
-      {/* Wide-desktop ambient sparkles, yarn balls & sleeping cat from the reference */}
+      {/* Ultra-wide ambient sparkles & yarn in outer corners only (never behind UI blocks) */}
       <div
         aria-hidden="true"
-        className="hidden xl:block pointer-events-none absolute inset-0 overflow-hidden"
+        className="hidden 2xl:block pointer-events-none absolute inset-0 overflow-hidden"
       >
         <PixelSparkle className="w-5 h-5 absolute top-8 left-8 opacity-90" />
         <PixelSparkle className="w-6 h-6 absolute top-14 right-10 opacity-90" />
         <YarnPinkImg className="w-10 h-9 absolute bottom-5 left-8 opacity-95" />
-        <SleepingOrangeFlatCatImg className="w-24 h-8 absolute bottom-3 left-1/2 -translate-x-1/2 opacity-90" />
         <YarnPinkImg className="w-9 h-8 absolute bottom-5 right-8 opacity-95" />
       </div>
 
-      {/* Unified shell: on Mobile (<640px) renders as the VERSION 3 Handheld Wooden Pocket Console;
-          on Tablet/Desktop (>=640px) expands transparently into floating Cozy Living/Craft Room layout */}
-      <div className="pocket-console-shell relative w-full max-w-4xl flex-1 min-h-0 flex flex-col items-center justify-between gap-1 sm:gap-2.5 max-sm:p-1.5">
-        {/* Version 3 Mobile top peeking orange-white cat & side console buttons */}
-        <PeekingOrangeCatImg className="sm:hidden pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 w-16 h-9 z-30" />
-        <div
-          aria-hidden="true"
-          className="sm:hidden pointer-events-none absolute top-16 -right-1.5 w-1.5 h-5 bg-[#1A110C] rounded-r-sm"
-        />
-        <div
-          aria-hidden="true"
-          className="sm:hidden pointer-events-none absolute top-23 -right-1.5 w-1.5 h-4 bg-[#1A110C] rounded-r-sm"
-        />
+      {/* Unified Craft Room layout container across Mobile, Tablet & Desktop */}
+      <div className="relative w-full max-w-4xl my-auto flex flex-col items-center gap-2 sm:gap-3">
 
         <GameHeader
           levelNumber={level.number}
@@ -724,8 +707,8 @@ const PackingGameView = ({
           onOpenResults={handleOpenResultCard}
         />
 
-        <main className="w-full flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-1 sm:gap-3 items-center">
-          <div className="lg:col-span-7 flex flex-col items-center justify-center relative">
+        <main className="w-full min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3.5 lg:gap-5 items-center">
+          <div className="min-w-0 w-full lg:col-span-7 flex flex-col items-center justify-center relative">
             <SuitcaseGrid
               level={level}
               placedItems={renderedPlacedItems}
@@ -761,7 +744,7 @@ const PackingGameView = ({
             )}
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 w-full lg:col-span-5">
             <ItemInventory
               items={level.items}
               placedItems={renderedPlacedItems}

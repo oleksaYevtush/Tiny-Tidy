@@ -6,13 +6,7 @@ import {
   type PlacedItem,
   type Rotation,
 } from '../../shared/game/index.ts';
-import {
-  BlueButterflyImg,
-  GoldButterflyImg,
-  LadybugDecor,
-  SmallSucculentImg,
-  YarnPinkImg,
-} from './CozyDecor.tsx';
+import { PlantPotTwoImg, YarnPinkImg } from './CozyDecor.tsx';
 import { ItemSprite } from './ItemSprite.tsx';
 
 type ItemInventoryProps = {
@@ -78,54 +72,24 @@ export const ItemInventory = ({
     <section
       ref={trayRef}
       aria-label="Cozy Kitties shelf"
-      className="relative w-full rounded-xl bg-[#4B2D1E] border-2 border-[#1A110C] p-1.5 sm:cozy-lounge-panel sm:knit-blanket-pattern sm:p-3 lg:paw-mat-pattern lg:rounded-xl lg:p-3 flex flex-col gap-1 sm:gap-2"
+      className="relative w-full min-w-0 rounded-xl craft-wall-mat p-2 sm:p-3 flex flex-col gap-1.5 sm:gap-2"
     >
-      {/* Version 3 (Mobile Pocket Cozy): Butterflies on right edge + yarn & ladybug on bottom-left */}
-      <div
-        aria-hidden="true"
-        className="sm:hidden pointer-events-none absolute -top-1 -right-1 z-25 flex flex-col gap-2"
-      >
-        <BlueButterflyImg className="w-4 h-3.5" />
-        <GoldButterflyImg className="w-4 h-3.5 translate-x-0.5" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="sm:hidden pointer-events-none absolute -bottom-1.5 -left-1 z-25 flex items-end gap-0.5"
-      >
-        <YarnPinkImg className="w-5 h-4" />
-        <LadybugDecor className="w-3 h-3" />
-      </div>
-
-      {/* Version 2 (Tablet) & Version 1 (Desktop) corner accents */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden sm:block absolute -top-5 -right-2 z-20"
-      >
-        <SmallSucculentImg className="w-6 h-7" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden sm:block absolute -bottom-2.5 -right-2 z-20"
-      >
-        <YarnPinkImg className="w-7 h-6" />
+      <div className="flex items-center justify-between gap-2 px-2.5 wood-shelf rounded-lg py-1">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <PlantPotTwoImg className="w-4 h-4 shrink-0" />
+          <h2 className="pixel-heading text-[10px] sm:text-xs font-bold text-[#FFE394] truncate">
+            Cozy Kitties
+          </h2>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-[#FAF0DC] whitespace-nowrap">
+            2×Tap rotates
+          </span>
+          <YarnPinkImg className="hidden sm:block w-4 h-3.5 shrink-0" />
+        </div>
       </div>
 
-      <div className="flex items-baseline justify-between gap-2 px-2 bg-[#3A2217] lg:wood-shelf border-2 border-[#1A110C] rounded-lg py-0.5">
-        <h2 className="pixel-heading text-[10px] sm:text-xs font-bold text-[#FFE394]">
-          Cozy Kitties
-        </h2>
-        <span className="text-[10px] sm:text-[11px] font-semibold text-[#FAF0DC] whitespace-nowrap">
-          2×Tap rotates
-        </span>
-      </div>
-
-      <div
-        className={`grid gap-1 sm:gap-2 ${
-          items.length <= 6
-            ? 'grid-cols-3 sm:grid-cols-6 lg:grid-cols-2'
-            : 'grid-cols-4 sm:grid-cols-4 lg:grid-cols-2'
-        }`}
-      >
+      <div className="grid grid-cols-2 min-[340px]:grid-cols-3 md:grid-cols-4 lg:grid-cols-2 gap-1.5 sm:gap-2">
         {items.map((item) => {
           const placed = placedMap.get(item.id);
           const isPacked = placed !== undefined;

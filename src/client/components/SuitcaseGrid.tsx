@@ -10,23 +10,18 @@ import {
 } from '../../shared/game/index.ts';
 import {
   BooksMouseImg,
-  CatBuntingImg,
-  CatMugImg,
-  CraftFairyLightsBar,
-  DrapedCreamBlanketImg,
-  FishCatSproutImg,
-  FringedKnitThrowImg,
-  HangingFeathersImg,
-  LanternGarlandBar,
-  PawCoasterImg,
+  LampGarlandImg,
   PawCornerCap,
-  PawSticker,
   PeekingCalicoCatImg,
+  PixelSparkle,
+  PlantPotOneImg,
+  PlantPotThreeImg,
+  PlantPotTwoImg,
   RetroMonitorImg,
   SleepingGreyCatImg,
   SleepingOrangeCatImg,
-  SmallSucculentImg,
   TallPottedPlantImg,
+  WalnutPawPrint,
   YarnPinkImg,
 } from './CozyDecor.tsx';
 import { GridCell } from './GridCell.tsx';
@@ -166,137 +161,116 @@ export const SuitcaseGrid = ({
 
   const shellMaxWidthClass =
     level.cols >= 6
-      ? 'max-w-[272px] sm:max-w-[392px] lg:max-w-[448px]'
+      ? 'max-w-[274px] sm:max-w-[392px] lg:max-w-[446px]'
       : level.rows >= 5
-        ? 'max-w-[238px] sm:max-w-[356px] lg:max-w-[396px]'
-        : 'max-w-[254px] sm:max-w-[376px] lg:max-w-[424px]';
+        ? 'max-w-[244px] sm:max-w-[356px] lg:max-w-[404px]'
+        : 'max-w-[266px] sm:max-w-[376px] lg:max-w-[426px]';
 
   return (
-    <div className="flex flex-col items-center w-full sm:pt-4 lg:pt-9">
-      {/* Unified responsive outer frame:
-          - Mobile (<640px): VERSION 3 Pocket Cozy screen housing inside the handheld wood casing
-          - Tablet (640-1023px): VERSION 2 Cozy Living Room knitted sweater frame
-          - Desktop (>=1024px): VERSION 1 Cozy Craft Room paw-print mat + top wood shelf + micro-shelves */}
+    <div className="flex flex-col items-center w-full max-w-full pt-10 pb-1 pl-6 pr-2.5 sm:pt-14 sm:pl-9 sm:pr-3.5 lg:pt-16 lg:pl-10 lg:pr-3.5">
+      {/* Unified Cozy Craft Room Frame (matches reference Canva_-_download_fff9dc4b.png across Mobile, Tablet & PC) */}
       <div
-        className={`relative w-full ${shellMaxWidthClass} bg-[#45281C] rounded-xl border-2 border-[#1A110C] px-4 pt-6 pb-4 sm:bg-transparent sm:knit-blanket-pattern sm:rounded-2xl sm:border-3 sm:p-4 sm:shadow-[4px_5px_0_#1A110C] lg:paw-mat-pattern lg:rounded-xl lg:px-7 lg:pt-9 lg:pb-5 lg:shadow-[5px_6px_0_#1A110C]`}
+        className={`relative w-full ${shellMaxWidthClass} craft-wall-mat rounded-b-xl rounded-t-[2px] px-4 pt-6 pb-6 sm:px-7 sm:pt-9 sm:pb-8 lg:px-8 lg:pt-11 lg:pb-9`}
       >
-        {/* ================= VERSION 1: DESKTOP / PC • COZY CRAFT ROOM ================= */}
+        {/* Top wooden shelf overhanging left & right with all 7 user PNG props perched across */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none"
+          className="wood-shelf pointer-events-none absolute -top-2 -left-2 -right-2 h-2.5 sm:-top-2.5 sm:-left-3 sm:-right-3 sm:h-3 lg:h-3.5 rounded-[3px] z-25"
         >
-          {/* Top wooden shelf overhanging left/right */}
-          <div className="wood-shelf absolute -top-2 -left-3 -right-3 h-3 rounded-[3px] z-25">
-            {/* Shelf props resting directly along the top plank */}
-            <div className="absolute bottom-full left-4 right-3 flex items-end justify-between gap-1 -mb-[2px]">
-              <div className="flex items-end gap-1.5">
-                <SleepingOrangeCatImg className="w-[62px] h-[34px]" />
-                <YarnPinkImg className="w-7 h-6" />
-              </div>
-              <div className="flex items-end gap-1">
-                <SmallSucculentImg className="w-6 h-7" />
-                <SmallSucculentImg className="w-6 h-7" />
-                <BooksMouseImg className="w-8 h-9" />
-                <SmallSucculentImg className="w-5 h-6" />
-                <TallPottedPlantImg className="w-10 h-11" />
-              </div>
-            </div>
+          <PixelSparkle className="w-3 h-3 sm:w-4 sm:h-4 absolute -top-8 sm:-top-11 lg:-top-12 left-[25%] opacity-90" />
+          <div className="absolute bottom-full left-1.5 right-1.5 sm:left-2.5 sm:right-2.5 flex items-end justify-between gap-0.5 -mb-[2px]">
+            <SleepingOrangeCatImg className="w-12 h-7 sm:w-[74px] sm:h-[42px] lg:w-[86px] lg:h-[48px] shrink-0" />
+            <YarnPinkImg className="w-5 h-5 sm:w-8 sm:h-7 lg:w-9 lg:h-8 -ml-0.5 shrink-0" />
+            <PlantPotOneImg className="w-5 h-6 sm:w-8 sm:h-9 lg:w-9 lg:h-10 shrink-0" />
+            <PlantPotTwoImg className="w-5 h-6 sm:w-7 sm:h-8 lg:w-8 lg:h-9 shrink-0" />
+            <BooksMouseImg className="w-6 h-7 sm:w-8 sm:h-9 lg:w-9 lg:h-10 shrink-0" />
+            <PlantPotThreeImg className="w-4 h-5 sm:w-6 sm:h-7 lg:w-7 lg:h-8 shrink-0" />
+            <TallPottedPlantImg className="w-8 h-8 sm:w-11 sm:h-11 lg:w-13 lg:h-12 shrink-0" />
           </div>
+        </div>
 
-          {/* Left & right draped glowing Edison fairy lights under the shelf */}
-          <CraftFairyLightsBar
-            className="absolute top-1 left-0 right-0 h-11 z-20"
+        {/* Left & right draped Edison string light garlands tucked under the top shelf */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0.5 left-0.5 right-0.5 flex items-start justify-between z-20 overflow-hidden"
+        >
+          <LampGarlandImg
+            className="w-18 h-6 sm:w-28 sm:h-9 lg:w-34 lg:h-11 -rotate-[12deg] origin-top-right"
             finaleActive={finaleActive}
           />
-
-          {/* Left protruding micro-shelves with Retro Monitor & Mouse on Books */}
-          <div className="absolute top-16 -left-8 z-25 flex flex-col items-center">
-            <RetroMonitorImg className="w-8 h-8 -mb-0.5" />
-            <div className="wood-shelf w-10 h-2 rounded-[2px]" />
-          </div>
-          <div className="absolute bottom-11 -left-8 z-25 flex flex-col items-center">
-            <BooksMouseImg className="w-8 h-9 -mb-0.5" />
-            <div className="wood-shelf w-10 h-2 rounded-[2px]" />
-          </div>
+          <LampGarlandImg
+            className="w-18 h-6 sm:w-28 sm:h-9 lg:w-34 lg:h-11 -scale-x-100 rotate-[12deg] origin-top-left"
+            finaleActive={finaleActive}
+          />
         </div>
 
-        {/* ================= VERSION 2: TABLET • COZY LIVING ROOM ================= */}
+        {/* Left protruding micro-shelves: Retro CRT Monitor (upper) & Mouse on Books (lower) */}
         <div
           aria-hidden="true"
-          className="hidden sm:block lg:hidden pointer-events-none"
+          className="pointer-events-none absolute top-[34%] -left-5 sm:-left-8 lg:-left-9 z-25 flex flex-col items-center"
         >
-          <div className="absolute -top-4 -left-3 z-25">
-            <div className="relative">
-              <DrapedCreamBlanketImg className="w-20 h-20" />
-              <SleepingGreyCatImg className="w-14 h-8 -top-3.5 left-1 absolute" />
-            </div>
-          </div>
-          <div className="absolute top-0 left-16 right-12 z-20">
-            <CatBuntingImg className="w-full h-9" />
-          </div>
-          <div className="absolute -top-7 -right-2.5 z-25">
-            <TallPottedPlantImg className="w-11 h-12" />
-          </div>
-          <div className="absolute bottom-16 -left-3 -rotate-12 z-25">
-            <SmallSucculentImg className="w-6 h-7" />
-          </div>
-          <div className="absolute top-1/3 -right-3 z-25 flex flex-col items-center gap-4">
-            <PawCoasterImg className="w-6 h-6" />
-            <FishCatSproutImg className="w-9 h-6" />
-          </div>
-          <div className="absolute -bottom-4 -left-4 -rotate-[22deg] z-25">
-            <FringedKnitThrowImg className="w-24 h-19" />
-          </div>
+          <RetroMonitorImg className="w-7 h-6 sm:w-10 sm:h-9 lg:w-11 lg:h-10 -mb-[2px]" />
+          <div className="wood-shelf w-8 h-1.5 sm:w-11 sm:h-2 lg:w-12 lg:h-2 rounded-[2px]" />
         </div>
-
-        {/* ================= VERSION 3: MOBILE • POCKET COZY ================= */}
         <div
           aria-hidden="true"
-          className="sm:hidden pointer-events-none"
+          className="pointer-events-none absolute top-[62%] -left-5 sm:-left-8 lg:-left-9 z-25 flex flex-col items-center"
         >
-          {/* Hanging brass lanterns + center calico cat + right pastel feathers */}
-          <div className="absolute top-0 left-1 right-1 z-25">
-            <LanternGarlandBar className="w-full h-6" finaleActive={finaleActive} />
-            <PeekingCalicoCatImg className="w-8 h-5 absolute top-0.5 left-1/2 -translate-x-1/2" />
-            <HangingFeathersImg className="w-5 h-9 absolute top-0.5 -right-1" />
-          </div>
-
-          {/* 4 White paw-print bezel stickers */}
-          <PawSticker className="w-3.5 h-3.5 absolute top-11 left-0.5 z-20" />
-          <PawSticker className="w-3.5 h-3.5 absolute bottom-9 left-0.5 z-20" />
-          <PawSticker className="w-3.5 h-3.5 absolute top-12 right-0.5 z-20" />
-          <PawSticker className="w-3.5 h-3.5 absolute bottom-10 right-0.5 z-20" />
-
-          {/* Bottom ledge props sitting on the screen rim above the card tray */}
-          <div className="absolute -bottom-2.5 left-3 z-25 flex items-end gap-0.5">
-            <CatMugImg className="w-6 h-7" />
-            <YarnPinkImg className="w-5 h-4 -ml-1" />
-          </div>
-          <div className="absolute -bottom-2 right-2 z-25">
-            <SleepingGreyCatImg className="w-12 h-7" />
-          </div>
+          <BooksMouseImg className="w-7 h-8 sm:w-9 sm:h-11 lg:w-10 lg:h-12 -mb-[2px]" />
+          <div className="wood-shelf w-8 h-1.5 sm:w-11 sm:h-2 lg:w-12 lg:h-2 rounded-[2px]" />
         </div>
 
-        {/* ================= WOODEN GRID FRAME + 4 PAW MEDALLIONS ================= */}
-        <div className="relative w-full border-2 border-[#1A110C] rounded-md bg-[#E7CFA0] sm:wood-frame sm:p-2 sm:rounded-lg">
-          {/* Desktop peeking cats perched directly on top of the wooden grid frame */}
+        {/* Neat tan pixel paw prints stamped into the walnut mat borders */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 sm:bottom-8 lg:bottom-9 left-1 sm:left-1.5 lg:left-2 flex flex-col items-center gap-2 sm:gap-3.5 z-10"
+        >
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-11 sm:top-16 lg:top-18 bottom-7 sm:bottom-9 lg:bottom-10 right-1 sm:right-1.5 lg:right-2 flex flex-col items-center justify-between z-10"
+        >
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-1 sm:bottom-1.5 lg:bottom-2 left-5 right-5 sm:left-8 sm:right-8 flex items-center justify-between z-10"
+        >
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+        </div>
+
+        {/* Inner Honey-Oak Wooden Grid Frame + 4 Carved Paw Medallions + 2 Perched Cats */}
+        <div className="wood-frame relative w-full rounded-[4px] p-2 sm:p-3 lg:p-3.5 z-15">
+          {/* Grey sleeping cat & Calico peeking cat perched directly on top beam of wooden frame */}
           <div
             aria-hidden="true"
-            className="hidden lg:flex pointer-events-none absolute -top-6 left-10 right-10 items-end justify-between z-25"
+            className="pointer-events-none absolute -top-[18px] sm:-top-[26px] lg:-top-[30px] left-[16%] right-[19%] flex items-end justify-between z-25"
           >
-            <SleepingGreyCatImg className="w-14 h-8" />
-            <PeekingCalicoCatImg className="w-10 h-6" />
+            <SleepingGreyCatImg className="w-11 h-6 sm:w-16 sm:h-9 lg:w-[70px] lg:h-[40px]" />
+            <PeekingCalicoCatImg className="w-8 h-5 sm:w-11 sm:h-7 lg:w-[50px] lg:h-[32px] translate-y-[3px] sm:translate-y-[4px]" />
           </div>
 
-          {/* 4 Carved Square Paw-Print Corner Medallions (Tablet & Desktop) */}
-          <PawCornerCap className="hidden sm:block pointer-events-none absolute -top-2 -left-2 w-5 h-5 z-25" />
-          <PawCornerCap className="hidden sm:block pointer-events-none absolute -top-2 -right-2 w-5 h-5 z-25" />
-          <PawCornerCap className="hidden sm:block pointer-events-none absolute -bottom-2 -left-2 w-5 h-5 z-25" />
-          <PawCornerCap className="hidden sm:block pointer-events-none absolute -bottom-2 -right-2 w-5 h-5 z-25" />
+          {/* 4 Carved Square Wooden Paw Corner Medallions */}
+          <PawCornerCap className="pointer-events-none absolute -top-1.5 -left-1.5 sm:-top-2 sm:-left-2 w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 z-25" />
+          <PawCornerCap className="pointer-events-none absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 z-25" />
+          <PawCornerCap className="pointer-events-none absolute -bottom-1.5 -left-1.5 sm:-bottom-2 sm:-left-2 w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 z-25" />
+          <PawCornerCap className="pointer-events-none absolute -bottom-1.5 -right-1.5 sm:-bottom-2 sm:-right-2 w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 z-25" />
 
           <div
             ref={gridRef}
-            className="relative w-full overflow-hidden touch-none select-none sm:border-2 sm:border-[#1A110C] bg-[#E7CFA0]"
+            className="relative w-full overflow-hidden touch-none select-none border-2 border-[#1A110C] bg-[#E7CFA0]"
             style={{
               aspectRatio: `${level.cols} / ${level.rows}`,
             }}

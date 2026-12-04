@@ -49,9 +49,9 @@ export const GameHeader = ({
   onOpenResults,
 }: GameHeaderProps) => {
   return (
-    <header className="relative w-full max-w-4xl shrink-0 rounded-xl bg-[#4B2D1E] border-2 border-[#1A110C] sm:cozy-lounge-panel sm:overflow-hidden lg:rounded-xl lg:pixel-panel">
-      {/* Tablet Version 2 knitted trim strip / Desktop Version 1 wooden shelf accent + fairy lights */}
-      <div className="hidden sm:block sm:knit-blanket-pattern lg:bg-none lg:bg-[#3A2217] w-full border-b-2 border-[#1A110C] px-3 pt-0.5">
+    <header className="relative w-full max-w-4xl shrink-0 rounded-xl pixel-panel overflow-hidden">
+      {/* Warm wooden header trim + fairy lights */}
+      <div className="hidden sm:block bg-[#3A2217] w-full border-b-2 border-[#1A110C] px-3 pt-0.5">
         <FairyLightsGarland
           className="w-full h-2.5 sm:h-3"
           finaleActive={finaleActive}
@@ -59,13 +59,13 @@ export const GameHeader = ({
       </div>
 
       {/* Top row: Brand lockup + Daily label + Results & Sound */}
-      <div className="px-2 py-1 sm:px-4 sm:py-1.5 flex items-center justify-between gap-1.5 bg-[#4B2D1E] sm:bg-[#5A382B] lg:bg-[#543425] rounded-t-lg">
-        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <div className="px-2.5 py-1.5 sm:px-4 sm:py-1.5 flex items-center justify-between gap-2 bg-[#5E3C2B] rounded-t-lg min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
           <div className="hidden sm:flex bg-[#382116] border-2 border-[#1A110C] rounded-lg p-1 shrink-0 items-center justify-center">
             <LogoSuitcaseIcon className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-1 sm:gap-1.5">
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
               <YarnPinkImg className="hidden lg:block w-5 h-4 shrink-0" />
               <h1 className="tiny-tidy-wordmark text-xs sm:text-sm lg:text-base font-black leading-none whitespace-nowrap">
                 Tiny Tidy
@@ -84,7 +84,7 @@ export const GameHeader = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div className="hidden sm:block">
             <ProgressBar
               packedCount={packedCount}
@@ -126,7 +126,7 @@ export const GameHeader = ({
       {/* Second row: Unified progress + touch-friendly level tabs */}
       <nav
         aria-label="Level selector"
-        className="px-2 pb-1 sm:px-4 sm:pb-1.5 flex items-center justify-between gap-1.5 bg-[#3A2217] sm:bg-[#4A2D21] border-t-2 border-[#1A110C] pt-1 rounded-b-lg"
+        className="px-2.5 pb-1.5 sm:px-4 sm:pb-1.5 flex flex-wrap items-center justify-between gap-1.5 bg-[#3A2217] border-t-2 border-[#1A110C] pt-1.5 rounded-b-lg"
       >
         <div className="sm:hidden">
           <ProgressBar
@@ -141,7 +141,7 @@ export const GameHeader = ({
           {levels.find((l) => l.id === activeLevelId)?.rows ?? 4}
         </span>
 
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 ml-auto">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 ml-auto">
           {levels.map((lvl) => {
             const isDaily = lvl.id === dailyLevelId;
             const isActive = lvl.id === activeLevelId;

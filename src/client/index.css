@@ -28,108 +28,73 @@ body {
   color: var(--tt-text);
   font-family:
     'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Warm cocoa backdrop with generated pixel fishbone, paw & bokeh wallpaper + crisp SVG fallback */
+/* Warm espresso studio backdrop matching the reference wall */
 .attic-backdrop {
-  background-color: #311d14;
+  background-color: #291812;
   background-image:
     radial-gradient(
-      ellipse at 50% 0%,
-      rgba(244, 184, 86, 0.16) 0%,
-      rgba(214, 109, 58, 0.06) 44%,
-      transparent 78%
+      ellipse at 50% 6%,
+      rgba(244, 184, 86, 0.14) 0%,
+      rgba(155, 86, 48, 0.07) 42%,
+      transparent 74%
     ),
-    url('/assets/textures/bg_craft_backdrop.webp');
-  background-size:
-    100% 100%,
-    320px 320px;
-  background-repeat: no-repeat, repeat;
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(244, 184, 86, 0.05) 0%,
+      transparent 35%
+    );
 }
 
-/* Version 1 (Desktop Craft Room): Dark walnut outer mat with subtle paw print wallpaper */
-@utility paw-mat-pattern {
-  background-color: #634232;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' shape-rendering='crispEdges'%3E%3Cg fill='%2343291D' opacity='0.65'%3E%3Crect x='15' y='18' width='6' height='5'/%3E%3Crect x='12' y='14' width='2' height='3'/%3E%3Crect x='17' y='12' width='2' height='3'/%3E%3Crect x='22' y='14' width='2' height='3'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 36px 36px;
-}
-
-/* Version 2 (Tablet Cozy Living Room): Generated Fair-Isle knitted sweater texture */
-@utility knit-blanket-pattern {
-  background-color: #623e31;
-  background-image: url('/assets/textures/bg_knit_sweater.webp');
-  background-size: 160px 160px;
-  background-repeat: repeat;
-}
-
-@utility cozy-lounge-panel {
-  background-color: #5a382b;
+/* Cozy Craft Room walnut backing mat */
+@utility craft-wall-mat {
+  background-color: #5e3c2b;
   border: 3px solid var(--tt-ink);
-  border-radius: 16px;
   box-shadow:
-    inset 0 2px 0 rgba(235, 213, 170, 0.16),
+    inset 0 2px 0 rgba(255, 225, 140, 0.1),
     inset 0 -3px 0 rgba(26, 17, 12, 0.45),
-    4px 4px 0 var(--tt-ink);
+    4px 6px 0 var(--tt-ink);
 }
 
-/* Honey-oak wood frame with horizontal pixel plank grain matching all 3 reference boards */
+/* Honey-oak wood frame with horizontal pixel plank grain matching the reference frame */
 @utility wood-frame {
-  background-color: #875031;
+  background-color: #8b5230;
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(255, 225, 140, 0.06) 0px,
-    rgba(255, 225, 140, 0.06) 2px,
+    rgba(255, 225, 140, 0.07) 0px,
+    rgba(255, 225, 140, 0.07) 2px,
     transparent 2px,
-    transparent 7px,
-    rgba(42, 22, 12, 0.14) 7px,
-    rgba(42, 22, 12, 0.14) 9px
+    transparent 6px,
+    rgba(42, 22, 12, 0.16) 6px,
+    rgba(42, 22, 12, 0.16) 8px
   );
   border: 3px solid var(--tt-ink);
   box-shadow:
-    inset 0 2px 0 rgba(255, 225, 140, 0.24),
-    inset 0 -2px 0 rgba(42, 22, 12, 0.5),
-    4px 4px 0 var(--tt-ink);
+    inset 0 2px 0 rgba(255, 225, 140, 0.25),
+    inset 0 -2px 0 rgba(42, 22, 12, 0.52),
+    3px 4px 0 var(--tt-ink);
 }
 
 @utility wood-shelf {
-  background-color: #7c492c;
+  background-color: #875031;
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 225, 140, 0.06) 0px,
-    rgba(255, 225, 140, 0.06) 16px,
-    transparent 16px,
-    transparent 34px
+    rgba(255, 225, 140, 0.07) 0px,
+    rgba(255, 225, 140, 0.07) 14px,
+    transparent 14px,
+    transparent 32px
   );
-  border: 3px solid var(--tt-ink);
+  border: 2px solid var(--tt-ink);
   box-shadow:
-    inset 0 2px 0 #b07148,
-    inset 0 -3px 0 #532d18,
-    0 4px 0 rgba(26, 17, 12, 0.58);
-}
-
-/* Version 3 (Mobile Pocket Cozy): Handheld chestnut wooden pocket shell */
-@media (max-width: 639px) {
-  .pocket-console-shell {
-    background-color: #844f30;
-    background-image: repeating-linear-gradient(
-      0deg,
-      rgba(255, 225, 140, 0.05) 0px,
-      rgba(255, 225, 140, 0.05) 2px,
-      transparent 2px,
-      transparent 8px,
-      rgba(42, 22, 12, 0.12) 8px,
-      rgba(42, 22, 12, 0.12) 10px
-    );
-    border: 3px solid var(--tt-ink);
-    border-radius: 26px;
-    box-shadow:
-      inset 0 3px 0 rgba(255, 225, 140, 0.25),
-      inset 0 -4px 0 rgba(42, 22, 12, 0.55),
-      0 6px 0 var(--tt-ink);
-  }
+    inset 0 2px 0 #b47349,
+    inset 0 -2px 0 #532d18,
+    0 3px 0 rgba(26, 17, 12, 0.58);
 }
 
 .pixel-heading {

@@ -47,8 +47,8 @@ export const GameControls = ({
   onDismissHintTooltip,
 }: GameControlsProps) => {
   return (
-    <div className="relative w-full max-w-4xl shrink-0 bg-[#4B2D1E] border-2 border-[#1A110C] rounded-xl px-2 py-1 sm:cozy-lounge-panel sm:px-4 sm:py-2 lg:pixel-panel lg:rounded-xl flex flex-col gap-1">
-      <div className="flex flex-wrap items-center justify-between gap-1 sm:gap-2">
+    <div className="relative w-full max-w-4xl shrink-0 pixel-panel rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2 flex flex-col gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
         {isSolved ? (
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
@@ -73,13 +73,12 @@ export const GameControls = ({
             )}
           </div>
         ) : (
-          <div className="flex flex-wrap items-center gap-1 sm:gap-2 flex-1 sm:flex-initial">
-            {/* Left Pocket Console Paw Button -> Rotate */}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <div className="relative">
               {showRotateHint && (
                 <div
                   role="status"
-                  className="animate-pixel-pop rounded-xl absolute bottom-full left-0 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#6AA9BE] text-[#FAF0DC] text-[11px] font-bold whitespace-nowrap shadow-[3px_3px_0_#1A110C]"
+                  className="animate-pixel-pop rounded-xl absolute bottom-full left-0 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#6AA9BE] text-[#FAF0DC] text-[11px] font-bold max-w-[calc(100vw-2rem)] sm:whitespace-nowrap shadow-[3px_3px_0_#1A110C]"
                 >
                   <span>Try Rotate (R) or 2×Tap cat</span>
                   {onDismissRotateHint && (
@@ -107,22 +106,21 @@ export const GameControls = ({
               </button>
             </div>
 
-            {/* Center Wide Console Bar -> Unpack (when placed cat selected) or Hint */}
             {canReturnToTray ? (
               <button
                 type="button"
                 onClick={onReturnToTray}
                 aria-label="Unpack selected cat back to shelf (Delete)"
-                className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-3 py-2 bg-[#E27A48] hover:bg-[#EC8858] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+                className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1 px-3 py-2 bg-[#E27A48] hover:bg-[#EC8858] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
               >
                 <span>Unpack</span>
               </button>
             ) : (
-              <div className="relative flex-1 sm:flex-initial">
+              <div className="relative">
                 {showHintTooltip && !showRotateHint && (
                   <div
                     role="status"
-                    className="animate-pixel-pop rounded-xl absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#F4B856] text-[#FAF0DC] text-[11px] font-bold whitespace-nowrap shadow-[3px_3px_0_#1A110C]"
+                    className="animate-pixel-pop rounded-xl absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#F4B856] text-[#FAF0DC] text-[11px] font-bold max-w-[calc(100vw-2rem)] sm:whitespace-nowrap shadow-[3px_3px_0_#1A110C]"
                   >
                     <span>Stuck? Places 1 cat for you</span>
                     {onDismissHintTooltip && (
@@ -141,7 +139,7 @@ export const GameControls = ({
                   type="button"
                   onClick={onHint}
                   aria-label="Show packing hint (places one cat)"
-                  className="pixel-btn rounded-xl w-full sm:w-auto min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#E9B57D] sm:bg-[#F4B856] hover:bg-[#FFCA6C] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0DC]"
+                  className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#E9B57D] sm:bg-[#F4B856] hover:bg-[#FFCA6C] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0DC]"
                 >
                   <HintIcon className="w-4 h-4 shrink-0" />
                   <span>Hint</span>
@@ -149,7 +147,6 @@ export const GameControls = ({
               </div>
             )}
 
-            {/* Right Pocket Console Paw Button -> Undo */}
             <button
               type="button"
               onClick={onUndo}

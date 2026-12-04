@@ -241,17 +241,17 @@ export const ResultCard = ({
           onClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A110C]/80 p-2 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A110C]/80 p-3.5 sm:p-5 overflow-y-auto"
     >
       <div
         ref={cardRef}
         onKeyDown={handleCardKeyDown}
-        className={`knit-blanket-pattern relative w-full max-w-[348px] sm:max-w-[388px] rounded-2xl border-3 border-[#1A110C] p-2.5 sm:p-3 shadow-[4px_5px_0_#1A110C] text-center ${
+        className={`craft-wall-mat relative w-full max-w-[348px] sm:max-w-[388px] my-auto rounded-2xl p-2.5 sm:p-3 text-center ${
           alreadySolvedToday ? '' : 'animate-pixel-pop'
         }`}
       >
         <SleepingGreyCatImg className="pointer-events-none absolute -top-5 left-4 w-12 h-7 z-30" />
-        <YarnPinkImg className="pointer-events-none absolute -bottom-2.5 -right-2 w-7 h-6 z-30" />
+        <YarnPinkImg className="pointer-events-none absolute -bottom-2 -right-1.5 w-6 h-5 sm:w-7 sm:h-6 z-30" />
 
         <div className="wood-frame relative w-full rounded-xl p-1.5">
           <PawCornerCap className="pointer-events-none absolute -top-1.5 -left-1.5 w-4 h-4 z-20" />

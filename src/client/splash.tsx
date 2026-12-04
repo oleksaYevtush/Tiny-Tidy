@@ -9,15 +9,17 @@ import {
   INITIAL_STREAK_STATE,
 } from '../shared/game/index';
 import {
-  CatBuntingImg,
-  DrapedCreamBlanketImg,
-  FringedKnitThrowImg,
+  BooksMouseImg,
   HeroCozyCrateImg,
-  PawCoasterImg,
+  LampGarlandImg,
   PawCornerCap,
   PixelSparkle,
-  SleepingGreyCatImg,
+  PlantPotOneImg,
+  PlantPotThreeImg,
+  PlantPotTwoImg,
+  SleepingOrangeCatImg,
   TallPottedPlantImg,
+  WalnutPawPrint,
   YarnPinkImg,
 } from './components/CozyDecor.tsx';
 import { InfoModal } from './components/InfoModal.tsx';
@@ -69,10 +71,10 @@ export const Splash = () => {
   const hasStreak = dailyInfo.streak.available && dailyInfo.streak.current > 0;
 
   return (
-    <div className="attic-backdrop relative min-h-dvh w-full text-[#FAF0DC] flex flex-col items-center justify-center px-4 py-6 overflow-hidden">
+    <div className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] flex flex-col items-center justify-center px-3.5 sm:px-6 py-4 sm:py-6">
       <div
         aria-hidden="true"
-        className="hidden sm:block pointer-events-none absolute inset-0"
+        className="hidden 2xl:block pointer-events-none absolute inset-0"
       >
         <PixelSparkle className="w-5 h-5 absolute top-8 left-10 opacity-90" />
         <PixelSparkle className="w-6 h-6 absolute top-14 right-12 opacity-90" />
@@ -80,43 +82,44 @@ export const Splash = () => {
         <YarnPinkImg className="w-9 h-8 absolute bottom-6 right-10 opacity-90" />
       </div>
 
-      <div className="relative w-full max-w-[356px] sm:max-w-md knit-blanket-pattern rounded-2xl border-3 border-[#1A110C] p-3.5 sm:p-4 shadow-[4px_5px_0_#1A110C]">
-        {/* Cozy living-room pixel sprite props */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-4 -left-3 z-25"
-        >
-          <div className="relative">
-            <DrapedCreamBlanketImg className="w-20 h-20" />
-            <SleepingGreyCatImg className="w-14 h-8 -top-3.5 left-1 absolute" />
+      <div className="pt-10 sm:pt-12 px-2.5 sm:px-3.5 w-full flex justify-center">
+        <div className="relative w-full max-w-[348px] sm:max-w-md craft-wall-mat rounded-b-xl rounded-t-[2px] px-4 pt-6 pb-6 sm:px-6 sm:pt-8 sm:pb-7">
+          {/* Top wooden shelf with user PNG props */}
+          <div
+            aria-hidden="true"
+            className="wood-shelf pointer-events-none absolute -top-2 -left-2 -right-2 h-2.5 sm:-top-2.5 sm:-left-3 sm:-right-3 sm:h-3 rounded-[3px] z-25"
+          >
+            <div className="absolute bottom-full left-1.5 right-1.5 sm:left-2.5 sm:right-2.5 flex items-end justify-between gap-0.5 -mb-[2px]">
+              <SleepingOrangeCatImg className="w-12 h-7 sm:w-[74px] sm:h-[42px] shrink-0" />
+              <YarnPinkImg className="w-5 h-5 sm:w-8 sm:h-7 shrink-0" />
+              <PlantPotOneImg className="w-5 h-6 sm:w-8 sm:h-9 shrink-0" />
+              <PlantPotTwoImg className="w-5 h-6 sm:w-7 sm:h-8 shrink-0" />
+              <BooksMouseImg className="w-6 h-7 sm:w-8 sm:h-9 shrink-0" />
+              <PlantPotThreeImg className="w-4 h-5 sm:w-6 sm:h-7 shrink-0" />
+              <TallPottedPlantImg className="w-8 h-8 sm:w-11 sm:h-11 shrink-0" />
+            </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-16 right-12 z-20"
-        >
-          <CatBuntingImg className="w-full h-9" />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-7 -right-2.5 z-25"
-        >
-          <TallPottedPlantImg className="w-11 h-12" />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-3 -translate-y-1/2 z-25"
-        >
-          <PawCoasterImg className="w-6 h-6" />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-4 -left-4 -rotate-[22deg] z-25"
-        >
-          <FringedKnitThrowImg className="w-24 h-19" />
-        </div>
 
-        <main className="wood-frame relative w-full rounded-xl p-1.5 flex flex-col">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0.5 left-0.5 right-0.5 flex items-start justify-between z-20 overflow-hidden"
+          >
+            <LampGarlandImg className="w-22 h-7 sm:w-28 sm:h-9 -rotate-[12deg] origin-top-right" />
+            <LampGarlandImg className="w-22 h-7 sm:w-28 sm:h-9 -scale-x-100 rotate-[12deg] origin-top-left" />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1.5 left-6 right-6 flex items-center justify-between z-10"
+          >
+            <WalnutPawPrint className="w-3.5 h-3.5" />
+            <WalnutPawPrint className="w-3.5 h-3.5" />
+            <WalnutPawPrint className="w-3.5 h-3.5" />
+            <WalnutPawPrint className="w-3.5 h-3.5" />
+            <WalnutPawPrint className="w-3.5 h-3.5" />
+          </div>
+
+          <main className="wood-frame relative w-full rounded-[4px] p-2 flex flex-col z-15">
           <PawCornerCap className="pointer-events-none absolute -top-2 -left-2 w-5 h-5 z-20" />
           <PawCornerCap className="pointer-events-none absolute -top-2 -right-2 w-5 h-5 z-20" />
           <PawCornerCap className="pointer-events-none absolute -bottom-2 -left-2 w-5 h-5 z-20" />
@@ -198,6 +201,7 @@ export const Splash = () => {
             </nav>
           </div>
         </main>
+        </div>
       </div>
 
       {infoModalTab && (
