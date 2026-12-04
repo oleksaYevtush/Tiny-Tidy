@@ -132,14 +132,16 @@ body {
 
 .crate-shell {
   width: 100%;
-  max-width: 32rem;
+  /* On single-column mobile, cap crate height to ~58dvh so the first row of cats stays visible */
+  max-width: min(100%, calc(58dvh * var(--crate-ratio, 1.03)), 32rem);
 }
 
 @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
   .crate-shell {
     max-width: min(
       100%,
-      max(18rem, calc((100dvh - 28rem) * var(--crate-ratio, 1.03))),
+      /* Reserve ~24rem for header + tray on portrait tablets */
+      max(18rem, calc((100dvh - 24rem) * var(--crate-ratio, 1.03))),
       42rem
     );
   }
@@ -165,8 +167,9 @@ body {
   .crate-shell {
     max-width: min(
       100%,
-      max(15rem, calc((100dvh - 12.5rem) * var(--crate-ratio, 1.03))),
-      44rem
+      /* 10rem (~160px) reserves ~95px below header + ~60px bottom margin; 52rem caps huge 4K screens */
+      max(18rem, calc((100dvh - 10rem) * var(--crate-ratio, 1.03))),
+      52rem
     );
   }
 

@@ -75,7 +75,8 @@ export const Splash = () => {
 
   return (
     <div className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] flex flex-col items-center justify-center px-3 sm:px-6 py-2 sm:py-4">
-      <div className="w-full max-w-[min(27rem,max(18rem,calc((100dvh-3rem)*0.66)))] my-auto pl-[7.5%] pr-[3%] pt-[14%] pb-1">
+      {/* Keep card at a comfortable width (up to 27rem) without over-shrinking on landscape laptops */}
+      <div className="w-full max-w-[27rem] my-auto pl-[7.5%] pr-[3%] pt-[11%] pb-1">
         <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[9.5%] pb-[8.0%]">
           {/* Top overhanging wooden shelf + 7 props & anchored sparkle */}
           <div
@@ -159,8 +160,9 @@ export const Splash = () => {
             <PawCornerCap className="pointer-events-none absolute -bottom-[1.5%] -left-[1.5%] w-[8.5%] aspect-square z-25" />
             <PawCornerCap className="pointer-events-none absolute -bottom-[1.5%] -right-[1.5%] w-[8.5%] aspect-square z-25" />
 
-          <div className="bg-[#382116] border-2 border-[#1A110C] rounded-lg px-4 py-3 sm:p-5 flex flex-col items-center gap-2.5 sm:gap-3 text-center">
-            <p className="text-xs font-bold text-[#FAF0DC] tabular-nums">
+          {/* @container enables proportional cqw scaling for card typography, button, and gaps */}
+          <div className="@container bg-[#382116] border-2 border-[#1A110C] rounded-lg px-[9%] py-[clamp(10px,4.5cqw,22px)] flex flex-col items-center gap-[clamp(6px,2.8cqw,12px)] text-center">
+            <p className="text-[clamp(10px,3cqw,13px)] font-bold text-[#FAF0DC] tabular-nums whitespace-nowrap">
               <span className="text-[#FFE394]">
                 Daily #{dailyInfo.challengeNumber}
               </span>
@@ -170,25 +172,27 @@ export const Splash = () => {
               <span>{dailyInfo.dateUtc} UTC</span>
             </p>
 
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-col items-center gap-[clamp(6px,2.2cqw,10px)]">
               <div className="relative flex items-center justify-center">
-                <HeroCozyCrateImg className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_3px_0_#1A110C]" />
-                <PixelSparkle className="w-4 h-4 absolute -top-1 -right-1" />
+                {/* ~20% of card width, bounded for landscape/desktop */}
+                <HeroCozyCrateImg className="w-[clamp(56px,20cqw,96px)] h-[clamp(56px,20cqw,96px)] drop-shadow-[0_3px_0_#1A110C]" />
+                <PixelSparkle className="w-[clamp(12px,4cqw,18px)] h-[clamp(12px,4cqw,18px)] absolute -top-1 -right-1" />
               </div>
-              <h1 className="tiny-tidy-wordmark text-2xl sm:text-3xl font-black leading-none text-balance">
+              <h1 className="tiny-tidy-wordmark text-[clamp(16px,6.2cqw,30px)] font-black leading-none whitespace-nowrap">
                 — Tiny Tidy —
               </h1>
             </div>
 
-            <p className="text-sm font-medium text-[#FAF0DC] leading-snug max-w-[30ch]">
+            <p className="text-[clamp(12px,3.8cqw,16px)] font-medium text-[#FAF0DC] leading-snug max-w-[30ch]">
               Fit every cozy pixel cat into the wooden crate without
               overlapping.
             </p>
 
+            {/* ~7% card-width top gap (14px–32px), ~60% width, >=44px touch target */}
             <button
               type="button"
               onClick={() => window.location.assign('/game.html')}
-              className="pixel-btn rounded-xl w-full min-h-[48px] py-3 px-6 bg-[#F4B856] hover:bg-[#FFCA6C] text-[#1A110C] pixel-heading text-base font-black whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0DC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#382116]"
+              className="pixel-btn rounded-xl w-[60%] min-w-[140px] min-h-[44px] mt-[clamp(6px,3.8cqw,18px)] py-[clamp(10px,3cqw,14px)] px-4 bg-[#F4B856] hover:bg-[#FFCA6C] text-[#1A110C] pixel-heading text-[clamp(14px,4.2cqw,18px)] font-black whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0DC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#382116]"
             >
               Play
             </button>
@@ -213,7 +217,7 @@ export const Splash = () => {
 
             <nav
               aria-label="Legal"
-              className="flex items-center justify-center gap-1 pt-0.5 text-[11px] font-medium text-[#E8D7BC]"
+              className="flex items-center justify-center gap-1 mt-[clamp(2px,1.5cqw,8px)] text-[clamp(11px,3cqw,13px)] font-medium text-[#E8D7BC]"
             >
               <button
                 type="button"
