@@ -161,112 +161,111 @@ export const SuitcaseGrid = ({
 
   const shellMaxWidthClass =
     level.cols >= 6
-      ? 'max-w-[274px] sm:max-w-[392px] lg:max-w-[446px]'
+      ? 'max-w-[clamp(18.5rem,94vw,35rem)] lg:max-w-[min(100%,max(18.5rem,calc((100dvh-11.5rem)*1.12)),39rem)]'
       : level.rows >= 5
-        ? 'max-w-[244px] sm:max-w-[356px] lg:max-w-[404px]'
-        : 'max-w-[266px] sm:max-w-[376px] lg:max-w-[426px]';
+        ? 'max-w-[clamp(17.5rem,88vw,31rem)] lg:max-w-[min(100%,max(17.5rem,calc((100dvh-11.5rem)*0.9)),34rem)]'
+        : 'max-w-[clamp(18.5rem,94vw,33rem)] lg:max-w-[min(100%,max(18rem,calc((100dvh-11.5rem)*1.02)),37rem)]';
 
   return (
-    <div className="flex flex-col items-center w-full max-w-full pt-10 pb-1 pl-6 pr-2.5 sm:pt-14 sm:pl-9 sm:pr-3.5 lg:pt-16 lg:pl-10 lg:pr-3.5">
-      {/* Unified Cozy Craft Room Frame (matches reference Canva_-_download_fff9dc4b.png across Mobile, Tablet & PC) */}
+    <div className="flex flex-col items-center w-full">
+      {/* Unified Cozy Craft Room Frame (1:1 proportions with reference across all viewports) */}
       <div
-        className={`relative w-full ${shellMaxWidthClass} craft-wall-mat rounded-b-xl rounded-t-[2px] px-4 pt-6 pb-6 sm:px-7 sm:pt-9 sm:pb-8 lg:px-8 lg:pt-11 lg:pb-9`}
+        className={`w-full ${shellMaxWidthClass} pl-[7.5%] pr-[3%] pt-[20%] pb-1`}
       >
-        {/* Top wooden shelf overhanging left & right with all 7 user PNG props perched across */}
-        <div
-          aria-hidden="true"
-          className="wood-shelf pointer-events-none absolute -top-2 -left-2 -right-2 h-2.5 sm:-top-2.5 sm:-left-3 sm:-right-3 sm:h-3 lg:h-3.5 rounded-[3px] z-25"
-        >
-          <PixelSparkle className="w-3 h-3 sm:w-4 sm:h-4 absolute -top-8 sm:-top-11 lg:-top-12 left-[25%] opacity-90" />
-          <div className="absolute bottom-full left-1.5 right-1.5 sm:left-2.5 sm:right-2.5 flex items-end justify-between gap-0.5 -mb-[2px]">
-            <SleepingOrangeCatImg className="w-12 h-7 sm:w-[74px] sm:h-[42px] lg:w-[86px] lg:h-[48px] shrink-0" />
-            <YarnPinkImg className="w-5 h-5 sm:w-8 sm:h-7 lg:w-9 lg:h-8 -ml-0.5 shrink-0" />
-            <PlantPotOneImg className="w-5 h-6 sm:w-8 sm:h-9 lg:w-9 lg:h-10 shrink-0" />
-            <PlantPotTwoImg className="w-5 h-6 sm:w-7 sm:h-8 lg:w-8 lg:h-9 shrink-0" />
-            <BooksMouseImg className="w-6 h-7 sm:w-8 sm:h-9 lg:w-9 lg:h-10 shrink-0" />
-            <PlantPotThreeImg className="w-4 h-5 sm:w-6 sm:h-7 lg:w-7 lg:h-8 shrink-0" />
-            <TallPottedPlantImg className="w-8 h-8 sm:w-11 sm:h-11 lg:w-13 lg:h-12 shrink-0" />
-          </div>
-        </div>
-
-        {/* Left & right draped Edison string light garlands tucked under the top shelf */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0.5 left-0.5 right-0.5 flex items-start justify-between z-20 overflow-hidden"
-        >
-          <LampGarlandImg
-            className="w-18 h-6 sm:w-28 sm:h-9 lg:w-34 lg:h-11 -rotate-[12deg] origin-top-right"
-            finaleActive={finaleActive}
+        <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[8.5%] pb-[8.0%]">
+          {/* Subtle top sparkle matching the reference upper sky */}
+          <PixelSparkle
+            className="pointer-events-none w-[3.2%] aspect-square absolute -top-[19%] left-[21%] opacity-90 z-25"
           />
-          <LampGarlandImg
-            className="w-18 h-6 sm:w-28 sm:h-9 lg:w-34 lg:h-11 -scale-x-100 rotate-[12deg] origin-top-left"
-            finaleActive={finaleActive}
-          />
-        </div>
 
-        {/* Left protruding micro-shelves: Retro CRT Monitor (upper) & Mouse on Books (lower) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[34%] -left-5 sm:-left-8 lg:-left-9 z-25 flex flex-col items-center"
-        >
-          <RetroMonitorImg className="w-7 h-6 sm:w-10 sm:h-9 lg:w-11 lg:h-10 -mb-[2px]" />
-          <div className="wood-shelf w-8 h-1.5 sm:w-11 sm:h-2 lg:w-12 lg:h-2 rounded-[2px]" />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[62%] -left-5 sm:-left-8 lg:-left-9 z-25 flex flex-col items-center"
-        >
-          <BooksMouseImg className="w-7 h-8 sm:w-9 sm:h-11 lg:w-10 lg:h-12 -mb-[2px]" />
-          <div className="wood-shelf w-8 h-1.5 sm:w-11 sm:h-2 lg:w-12 lg:h-2 rounded-[2px]" />
-        </div>
-
-        {/* Neat tan pixel paw prints stamped into the walnut mat borders */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 sm:bottom-8 lg:bottom-9 left-1 sm:left-1.5 lg:left-2 flex flex-col items-center gap-2 sm:gap-3.5 z-10"
-        >
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-11 sm:top-16 lg:top-18 bottom-7 sm:bottom-9 lg:bottom-10 right-1 sm:right-1.5 lg:right-2 flex flex-col items-center justify-between z-10"
-        >
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-1 sm:bottom-1.5 lg:bottom-2 left-5 right-5 sm:left-8 sm:right-8 flex items-center justify-between z-10"
-        >
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-          <WalnutPawPrint className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
-        </div>
-
-        {/* Inner Honey-Oak Wooden Grid Frame + 4 Carved Paw Medallions + 2 Perched Cats */}
-        <div className="wood-frame relative w-full rounded-[4px] p-2 sm:p-3 lg:p-3.5 z-15">
-          {/* Grey sleeping cat & Calico peeking cat perched directly on top beam of wooden frame */}
+          {/* Top overhanging wooden shelf + exact 7 user PNG props perched flush along the top */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-[18px] sm:-top-[26px] lg:-top-[30px] left-[16%] right-[19%] flex items-end justify-between z-25"
+            className="wood-shelf pointer-events-none absolute -top-[2.2%] -left-[1.6%] -right-[1.6%] h-[3.8%] min-h-[8px] rounded-[2px] z-25"
           >
-            <SleepingGreyCatImg className="w-11 h-6 sm:w-16 sm:h-9 lg:w-[70px] lg:h-[40px]" />
-            <PeekingCalicoCatImg className="w-8 h-5 sm:w-11 sm:h-7 lg:w-[50px] lg:h-[32px] translate-y-[3px] sm:translate-y-[4px]" />
+            <SleepingOrangeCatImg className="absolute bottom-full translate-y-[4%] left-[4.2%] w-[22.4%]" />
+            <YarnPinkImg className="absolute bottom-full translate-y-[7%] left-[27.4%] w-[11.8%]" />
+            <PlantPotOneImg className="absolute bottom-full translate-y-[4%] left-[39.8%] w-[11.2%]" />
+            <PlantPotTwoImg className="absolute bottom-full translate-y-[4%] left-[52.0%] w-[9.6%]" />
+            <BooksMouseImg className="absolute bottom-full translate-y-[4%] left-[62.6%] w-[9.8%]" />
+            <PlantPotThreeImg className="absolute bottom-full translate-y-[4%] left-[73.6%] w-[7.9%]" />
+            <TallPottedPlantImg className="absolute bottom-full translate-y-[4%] left-[82.4%] w-[16.6%]" />
           </div>
 
-          {/* 4 Carved Square Wooden Paw Corner Medallions */}
-          <PawCornerCap className="pointer-events-none absolute -top-1.5 -left-1.5 sm:-top-2 sm:-left-2 w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 z-25" />
-          <PawCornerCap className="pointer-events-none absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 z-25" />
-          <PawCornerCap className="pointer-events-none absolute -bottom-1.5 -left-1.5 sm:-bottom-2 sm:-left-2 w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 z-25" />
-          <PawCornerCap className="pointer-events-none absolute -bottom-1.5 -right-1.5 sm:-bottom-2 sm:-right-2 w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 z-25" />
+          {/* Left & right draped Edison bulb garlands from user lamp_5516dc93.png */}
+          <div aria-hidden="true" className="pointer-events-none">
+            <LampGarlandImg
+              className="absolute top-[0.5%] -left-[2.2%] w-[29%] -rotate-[12deg] origin-top-right z-20"
+              finaleActive={finaleActive}
+            />
+            <LampGarlandImg
+              className="absolute top-[0.5%] -right-[2.2%] w-[29%] -scale-x-100 rotate-[12deg] origin-top-left z-20"
+              finaleActive={finaleActive}
+            />
+          </div>
+
+          {/* Left protruding micro-shelves: CRT Monitor (upper) & Mouse on Books (lower) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[41%] -left-[5.5%] w-[10.8%] z-25 flex flex-col items-center"
+          >
+            <RetroMonitorImg className="w-[92%] translate-y-[5%]" />
+            <div className="wood-shelf w-full aspect-[6/1] min-h-[6px] rounded-[2px]" />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[66%] -left-[5.5%] w-[10.8%] z-25 flex flex-col items-center"
+          >
+            <BooksMouseImg className="w-[90%] translate-y-[5%]" />
+            <div className="wood-shelf w-full aspect-[6/1] min-h-[6px] rounded-[2px]" />
+          </div>
+
+          {/* Exact walnut paw stamps along left, right, and bottom margins */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[75%] bottom-[11%] left-[1.6%] w-[3.6%] flex flex-col justify-between z-10"
+          >
+            <WalnutPawPrint className="w-full h-auto" />
+            <WalnutPawPrint className="w-full h-auto" />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[25%] bottom-[11%] right-[2.2%] w-[3.6%] flex flex-col justify-between z-10"
+          >
+            <WalnutPawPrint className="w-full h-auto" />
+            <WalnutPawPrint className="w-full h-auto" />
+            <WalnutPawPrint className="w-full h-auto" />
+            <WalnutPawPrint className="w-full h-auto" />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-[1.6%] left-[1.6%] right-[2.2%] flex items-center justify-between z-10"
+          >
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+          </div>
+
+          {/* Inner Honey-Oak Wooden Grid Frame + 4 Carved Paw Medallions + 2 Perched Cats */}
+          <div className="wood-frame relative w-full rounded-[3px] p-[5.5%] z-15">
+            {/* Grey sleeping cat & Calico peeking cat perched directly on top beam of wooden frame */}
+            <div aria-hidden="true" className="pointer-events-none">
+              <SleepingGreyCatImg className="absolute bottom-full translate-y-[6%] left-[19%] w-[19.8%] z-25" />
+              <PeekingCalicoCatImg className="absolute bottom-full translate-y-[14%] left-[55.5%] w-[13.2%] z-25" />
+            </div>
+
+            {/* 4 Carved Square Wooden Paw Corner Medallions */}
+            <PawCornerCap className="pointer-events-none absolute -top-[1.5%] -left-[1.5%] w-[8.5%] aspect-square z-25" />
+            <PawCornerCap className="pointer-events-none absolute -top-[1.5%] -right-[1.5%] w-[8.5%] aspect-square z-25" />
+            <PawCornerCap className="pointer-events-none absolute -bottom-[1.5%] -left-[1.5%] w-[8.5%] aspect-square z-25" />
+            <PawCornerCap className="pointer-events-none absolute -bottom-[1.5%] -right-[1.5%] w-[8.5%] aspect-square z-25" />
 
           <div
             ref={gridRef}
@@ -475,6 +474,7 @@ export const SuitcaseGrid = ({
             {finaleActive && <CrateLidFinaleOverlay />}
           </div>
           <MeowOverlay meows={meows} />
+          </div>
         </div>
       </div>
     </div>

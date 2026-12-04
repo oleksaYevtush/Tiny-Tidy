@@ -47,7 +47,7 @@ export const GameControls = ({
   onDismissHintTooltip,
 }: GameControlsProps) => {
   return (
-    <div className="relative w-full max-w-4xl shrink-0 pixel-panel rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2 flex flex-col gap-1.5">
+    <div className="relative w-full shrink-0 pixel-panel rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2 flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
         {isSolved ? (
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">

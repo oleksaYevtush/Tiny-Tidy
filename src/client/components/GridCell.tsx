@@ -20,7 +20,7 @@ export const GridCell = ({
   onCellFocus,
 }: GridCellProps) => {
   const isAlt = (x + y) % 2 === 1;
-  let bgClass = isAlt ? 'bg-[#DEC492]' : 'bg-[#E7CFA0]';
+  let bgClass = isAlt ? 'bg-[#E2C997]' : 'bg-[#E7CFA0]';
   let borderClass = 'border-[#B69666]';
 
   if (occupiedBy !== null && previewState === 'none') {
@@ -52,7 +52,7 @@ export const GridCell = ({
       {/* Top-left corner square peg dot matching the reference tile cells */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1 left-1 w-[3px] h-[3px] bg-[#9E7E50]/80"
+        className="pointer-events-none absolute top-[10%] left-[10%] w-[clamp(2px,7%,4px)] aspect-square bg-[#9E7E50]/80"
       />
       {isKeyboardCursor && previewState === 'none' && (
         <span

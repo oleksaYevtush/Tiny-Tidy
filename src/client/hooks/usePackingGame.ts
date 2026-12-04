@@ -479,28 +479,27 @@ export const usePackingGame = ({
       clientX: number,
       clientY: number
     ): BoardPreview | null => {
-      const marginX = session.cellWidth * 0.65;
-      const marginY = session.cellHeight * 0.65;
-      if (
-        !isPointInsideRect(
-          clientX,
-          clientY,
-          session.gridRect,
-          marginX,
-          marginY
-        )
-      ) {
+      const liveRect = gridRef.current?.getBoundingClientRect();
+      const activeRect =
+        liveRect && liveRect.width > 0 && liveRect.height > 0
+          ? liveRect
+          : session.gridRect;
+      const cellWidth =
+        activeRect.width > 0 ? activeRect.width / level.cols : session.cellWidth;
+      const cellHeight =
+        activeRect.height > 0
+          ? activeRect.height / level.rows
+          : session.cellHeight;
+      const marginX = cellWidth * 0.65;
+      const marginY = cellHeight * 0.65;
+      if (!isPointInsideRect(clientX, clientY, activeRect, marginX, marginY)) {
         return null;
       }
 
       const topLeftX = clientX - session.grabOffsetX;
       const topLeftY = clientY - session.grabOffsetY;
-      const snappedX = Math.round(
-        (topLeftX - session.gridRect.left) / session.cellWidth
-      );
-      const snappedY = Math.round(
-        (topLeftY - session.gridRect.top) / session.cellHeight
-      );
+      const snappedX = Math.round((topLeftX - activeRect.left) / cellWidth);
+      const snappedY = Math.round((topLeftY - activeRect.top) / cellHeight);
 
       return buildPreviewAt(
         session.item,
@@ -509,7 +508,7 @@ export const usePackingGame = ({
         gameStateRef.current.placedItems
       );
     },
-    [buildPreviewAt]
+    [buildPreviewAt, gridRef, level.cols, level.rows]
   );
 
   const releaseCaptureSafely = (session: DragSession) => {

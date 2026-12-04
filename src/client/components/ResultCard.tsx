@@ -6,7 +6,7 @@ import {
   type LevelConfig,
   type PlacedItem,
 } from '../../shared/game/index.ts';
-import { PawCornerCap, SleepingGreyCatImg, YarnPinkImg } from './CozyDecor.tsx';
+import { PawCornerCap } from './CozyDecor.tsx';
 import { CloseIcon } from './PixelIcons.tsx';
 
 export type ShareStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -246,12 +246,10 @@ export const ResultCard = ({
       <div
         ref={cardRef}
         onKeyDown={handleCardKeyDown}
-        className={`craft-wall-mat relative w-full max-w-[348px] sm:max-w-[388px] my-auto rounded-2xl p-2.5 sm:p-3 text-center ${
+        className={`craft-wall-mat relative w-full max-w-[clamp(18.5rem,92vw,25rem)] my-auto rounded-2xl p-2.5 sm:p-3 text-center ${
           alreadySolvedToday ? '' : 'animate-pixel-pop'
         }`}
       >
-        <SleepingGreyCatImg className="pointer-events-none absolute -top-5 left-4 w-12 h-7 z-30" />
-        <YarnPinkImg className="pointer-events-none absolute -bottom-2 -right-1.5 w-6 h-5 sm:w-7 sm:h-6 z-30" />
 
         <div className="wood-frame relative w-full rounded-xl p-1.5">
           <PawCornerCap className="pointer-events-none absolute -top-1.5 -left-1.5 w-4 h-4 z-20" />

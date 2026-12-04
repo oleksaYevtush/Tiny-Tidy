@@ -13,10 +13,13 @@ import {
   HeroCozyCrateImg,
   LampGarlandImg,
   PawCornerCap,
+  PeekingCalicoCatImg,
   PixelSparkle,
   PlantPotOneImg,
   PlantPotThreeImg,
   PlantPotTwoImg,
+  RetroMonitorImg,
+  SleepingGreyCatImg,
   SleepingOrangeCatImg,
   TallPottedPlantImg,
   WalnutPawPrint,
@@ -71,59 +74,85 @@ export const Splash = () => {
   const hasStreak = dailyInfo.streak.available && dailyInfo.streak.current > 0;
 
   return (
-    <div className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] flex flex-col items-center justify-center px-3.5 sm:px-6 py-4 sm:py-6">
-      <div
-        aria-hidden="true"
-        className="hidden 2xl:block pointer-events-none absolute inset-0"
-      >
-        <PixelSparkle className="w-5 h-5 absolute top-8 left-10 opacity-90" />
-        <PixelSparkle className="w-6 h-6 absolute top-14 right-12 opacity-90" />
-        <YarnPinkImg className="w-10 h-9 absolute bottom-6 left-10 opacity-90" />
-        <YarnPinkImg className="w-9 h-8 absolute bottom-6 right-10 opacity-90" />
-      </div>
+    <div className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] flex flex-col items-center justify-center px-2 sm:px-6 py-4 sm:py-6">
+      <div className="w-full max-w-[clamp(18.5rem,92vw,31rem)] pl-[7.5%] pr-[3%] pt-[20%] pb-1">
+        <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[8.5%] pb-[8.0%]">
+          <PixelSparkle className="pointer-events-none w-[3.2%] aspect-square absolute -top-[19%] left-[21%] opacity-90 z-25" />
 
-      <div className="pt-10 sm:pt-12 px-2.5 sm:px-3.5 w-full flex justify-center">
-        <div className="relative w-full max-w-[348px] sm:max-w-md craft-wall-mat rounded-b-xl rounded-t-[2px] px-4 pt-6 pb-6 sm:px-6 sm:pt-8 sm:pb-7">
-          {/* Top wooden shelf with user PNG props */}
+          {/* Top overhanging wooden shelf + exact 7 user PNG props */}
           <div
             aria-hidden="true"
-            className="wood-shelf pointer-events-none absolute -top-2 -left-2 -right-2 h-2.5 sm:-top-2.5 sm:-left-3 sm:-right-3 sm:h-3 rounded-[3px] z-25"
+            className="wood-shelf pointer-events-none absolute -top-[2.2%] -left-[1.6%] -right-[1.6%] h-[3.8%] min-h-[8px] rounded-[2px] z-25"
           >
-            <div className="absolute bottom-full left-1.5 right-1.5 sm:left-2.5 sm:right-2.5 flex items-end justify-between gap-0.5 -mb-[2px]">
-              <SleepingOrangeCatImg className="w-12 h-7 sm:w-[74px] sm:h-[42px] shrink-0" />
-              <YarnPinkImg className="w-5 h-5 sm:w-8 sm:h-7 shrink-0" />
-              <PlantPotOneImg className="w-5 h-6 sm:w-8 sm:h-9 shrink-0" />
-              <PlantPotTwoImg className="w-5 h-6 sm:w-7 sm:h-8 shrink-0" />
-              <BooksMouseImg className="w-6 h-7 sm:w-8 sm:h-9 shrink-0" />
-              <PlantPotThreeImg className="w-4 h-5 sm:w-6 sm:h-7 shrink-0" />
-              <TallPottedPlantImg className="w-8 h-8 sm:w-11 sm:h-11 shrink-0" />
+            <SleepingOrangeCatImg className="absolute bottom-full translate-y-[4%] left-[4.2%] w-[22.4%]" />
+            <YarnPinkImg className="absolute bottom-full translate-y-[7%] left-[27.4%] w-[11.8%]" />
+            <PlantPotOneImg className="absolute bottom-full translate-y-[4%] left-[39.8%] w-[11.2%]" />
+            <PlantPotTwoImg className="absolute bottom-full translate-y-[4%] left-[52.0%] w-[9.6%]" />
+            <BooksMouseImg className="absolute bottom-full translate-y-[4%] left-[62.6%] w-[9.8%]" />
+            <PlantPotThreeImg className="absolute bottom-full translate-y-[4%] left-[73.6%] w-[7.9%]" />
+            <TallPottedPlantImg className="absolute bottom-full translate-y-[4%] left-[82.4%] w-[16.6%]" />
+          </div>
+
+          <div aria-hidden="true" className="pointer-events-none">
+            <LampGarlandImg className="absolute top-[0.5%] -left-[2.2%] w-[29%] -rotate-[12deg] origin-top-right z-20" />
+            <LampGarlandImg className="absolute top-[0.5%] -right-[2.2%] w-[29%] -scale-x-100 rotate-[12deg] origin-top-left z-20" />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[41%] -left-[5.5%] w-[10.8%] z-25 flex flex-col items-center"
+          >
+            <RetroMonitorImg className="w-[92%] translate-y-[5%]" />
+            <div className="wood-shelf w-full aspect-[6/1] min-h-[6px] rounded-[2px]" />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[66%] -left-[5.5%] w-[10.8%] z-25 flex flex-col items-center"
+          >
+            <BooksMouseImg className="w-[90%] translate-y-[5%]" />
+            <div className="wood-shelf w-full aspect-[6/1] min-h-[6px] rounded-[2px]" />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[75%] bottom-[11%] left-[1.6%] w-[3.6%] flex flex-col justify-between z-10"
+          >
+            <WalnutPawPrint className="w-full h-auto" />
+            <WalnutPawPrint className="w-full h-auto" />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[25%] bottom-[11%] right-[2.2%] w-[3.6%] flex flex-col justify-between z-10"
+          >
+            <WalnutPawPrint className="w-full h-auto" />
+            <WalnutPawPrint className="w-full h-auto" />
+            <WalnutPawPrint className="w-full h-auto" />
+            <WalnutPawPrint className="w-full h-auto" />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-[1.6%] left-[1.6%] right-[2.2%] flex items-center justify-between z-10"
+          >
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+            <WalnutPawPrint className="w-[3.8%] h-auto" />
+          </div>
+
+          <main className="wood-frame relative w-full rounded-[3px] p-[5.5%] flex flex-col z-15">
+            <div aria-hidden="true" className="pointer-events-none">
+              <SleepingGreyCatImg className="absolute bottom-full translate-y-[6%] left-[19%] w-[19.8%] z-25" />
+              <PeekingCalicoCatImg className="absolute bottom-full translate-y-[14%] left-[55.5%] w-[13.2%] z-25" />
             </div>
-          </div>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0.5 left-0.5 right-0.5 flex items-start justify-between z-20 overflow-hidden"
-          >
-            <LampGarlandImg className="w-22 h-7 sm:w-28 sm:h-9 -rotate-[12deg] origin-top-right" />
-            <LampGarlandImg className="w-22 h-7 sm:w-28 sm:h-9 -scale-x-100 rotate-[12deg] origin-top-left" />
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-1.5 left-6 right-6 flex items-center justify-between z-10"
-          >
-            <WalnutPawPrint className="w-3.5 h-3.5" />
-            <WalnutPawPrint className="w-3.5 h-3.5" />
-            <WalnutPawPrint className="w-3.5 h-3.5" />
-            <WalnutPawPrint className="w-3.5 h-3.5" />
-            <WalnutPawPrint className="w-3.5 h-3.5" />
-          </div>
-
-          <main className="wood-frame relative w-full rounded-[4px] p-2 flex flex-col z-15">
-          <PawCornerCap className="pointer-events-none absolute -top-2 -left-2 w-5 h-5 z-20" />
-          <PawCornerCap className="pointer-events-none absolute -top-2 -right-2 w-5 h-5 z-20" />
-          <PawCornerCap className="pointer-events-none absolute -bottom-2 -left-2 w-5 h-5 z-20" />
-          <PawCornerCap className="pointer-events-none absolute -bottom-2 -right-2 w-5 h-5 z-20" />
+            <PawCornerCap className="pointer-events-none absolute -top-[1.5%] -left-[1.5%] w-[8.5%] aspect-square z-25" />
+            <PawCornerCap className="pointer-events-none absolute -top-[1.5%] -right-[1.5%] w-[8.5%] aspect-square z-25" />
+            <PawCornerCap className="pointer-events-none absolute -bottom-[1.5%] -left-[1.5%] w-[8.5%] aspect-square z-25" />
+            <PawCornerCap className="pointer-events-none absolute -bottom-[1.5%] -right-[1.5%] w-[8.5%] aspect-square z-25" />
 
           <div className="bg-[#382116] border-2 border-[#1A110C] rounded-lg px-5 py-4 sm:p-6 flex flex-col items-center gap-3.5 text-center">
             <p className="text-xs font-bold text-[#FAF0DC] tabular-nums">

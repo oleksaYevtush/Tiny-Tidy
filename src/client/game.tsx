@@ -30,7 +30,6 @@ import {
   type PlacedItem,
 } from '../shared/game/index';
 import { DraggableItem } from './components/DraggableItem.tsx';
-import { PixelSparkle, YarnPinkImg } from './components/CozyDecor.tsx';
 import { GameControls } from './components/GameControls.tsx';
 import { GameHeader } from './components/GameHeader.tsx';
 import { ItemInventory } from './components/ItemInventory.tsx';
@@ -671,21 +670,10 @@ const PackingGameView = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
-      className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] px-2.5 py-2 sm:px-4 sm:py-3.5 flex flex-col items-center select-none"
+      className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] px-2 py-2 sm:px-5 sm:py-3.5 lg:px-8 flex flex-col items-center select-none"
     >
-      {/* Ultra-wide ambient sparkles & yarn in outer corners only (never behind UI blocks) */}
-      <div
-        aria-hidden="true"
-        className="hidden 2xl:block pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <PixelSparkle className="w-5 h-5 absolute top-8 left-8 opacity-90" />
-        <PixelSparkle className="w-6 h-6 absolute top-14 right-10 opacity-90" />
-        <YarnPinkImg className="w-10 h-9 absolute bottom-5 left-8 opacity-95" />
-        <YarnPinkImg className="w-9 h-8 absolute bottom-5 right-8 opacity-95" />
-      </div>
-
       {/* Unified Craft Room layout container across Mobile, Tablet & Desktop */}
-      <div className="relative w-full max-w-4xl my-auto flex flex-col items-center gap-2 sm:gap-3">
+      <div className="relative w-full max-w-[clamp(20rem,94vw,68rem)] my-auto flex flex-col items-center gap-2 sm:gap-3 lg:gap-4">
 
         <GameHeader
           levelNumber={level.number}

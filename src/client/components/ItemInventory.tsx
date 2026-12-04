@@ -6,7 +6,6 @@ import {
   type PlacedItem,
   type Rotation,
 } from '../../shared/game/index.ts';
-import { PlantPotTwoImg, YarnPinkImg } from './CozyDecor.tsx';
 import { ItemSprite } from './ItemSprite.tsx';
 
 type ItemInventoryProps = {
@@ -75,21 +74,15 @@ export const ItemInventory = ({
       className="relative w-full min-w-0 rounded-xl craft-wall-mat p-2 sm:p-3 flex flex-col gap-1.5 sm:gap-2"
     >
       <div className="flex items-center justify-between gap-2 px-2.5 wood-shelf rounded-lg py-1">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <PlantPotTwoImg className="w-4 h-4 shrink-0" />
-          <h2 className="pixel-heading text-[10px] sm:text-xs font-bold text-[#FFE394] truncate">
-            Cozy Kitties
-          </h2>
-        </div>
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[10px] sm:text-[11px] font-semibold text-[#FAF0DC] whitespace-nowrap">
-            2×Tap rotates
-          </span>
-          <YarnPinkImg className="hidden sm:block w-4 h-3.5 shrink-0" />
-        </div>
+        <h2 className="pixel-heading text-[10px] sm:text-xs font-bold text-[#FFE394] truncate">
+          Cozy Kitties
+        </h2>
+        <span className="text-[10px] sm:text-[11px] font-semibold text-[#FAF0DC] whitespace-nowrap shrink-0">
+          2×Tap rotates
+        </span>
       </div>
 
-      <div className="grid grid-cols-2 min-[340px]:grid-cols-3 md:grid-cols-4 lg:grid-cols-2 gap-1.5 sm:gap-2">
+      <div className="grid grid-cols-2 min-[340px]:grid-cols-3 md:grid-cols-3 lg:grid-cols-2 gap-1.5 sm:gap-2">
         {items.map((item) => {
           const placed = placedMap.get(item.id);
           const isPacked = placed !== undefined;
@@ -112,7 +105,7 @@ export const ItemInventory = ({
               aria-label={`${item.name}, ${tokenVisual.patternName}, ${bounds.width} by ${bounds.height}, ${rotation} degrees${
                 isPacked ? ', packed in crate' : ', on shelf'
               }`}
-              className={`touch-none select-none relative rounded-lg sm:rounded-xl min-h-[48px] min-w-[44px] flex flex-col items-center justify-between gap-0.5 p-1 sm:p-1.5 border-2 border-[#1A110C] transition-transform duration-100 cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A] ${
+              className={`touch-none select-none relative rounded-lg sm:rounded-xl min-h-[48px] min-w-[44px] flex flex-col items-center justify-between gap-0.5 p-1 sm:p-2 border-2 border-[#1A110C] transition-transform duration-100 cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A] ${
                 isSelected
                   ? 'bg-[#FFE6AA] ring-2 ring-[#F4B856] shadow-[3px_5px_0_#1A110C]'
                   : isPacked
@@ -144,7 +137,7 @@ export const ItemInventory = ({
 
               {/* Cat portrait slot */}
               <div
-                className={`relative w-full py-0.5 px-1 rounded-md border border-[#1A110C] flex items-center justify-center ${
+                className={`relative w-full py-0.5 sm:py-1 px-1 rounded-md border border-[#1A110C] flex items-center justify-center ${
                   isSelected
                     ? 'bg-[#6F4329]'
                     : isPacked
@@ -152,7 +145,7 @@ export const ItemInventory = ({
                       : 'bg-[#4B2B1B]'
                 }`}
               >
-                <div className="relative w-9 h-6 sm:w-12 sm:h-9 flex items-center justify-center">
+                <div className="relative w-9 h-6 sm:w-12 sm:h-9 lg:w-14 lg:h-10 flex items-center justify-center">
                   {isSelected && (
                     <div
                       aria-hidden="true"

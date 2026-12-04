@@ -1,5 +1,5 @@
 import type { LevelConfig } from '../../shared/game/index.ts';
-import { PixelSparkle, YarnPinkImg } from './CozyDecor.tsx';
+import { PixelSparkle } from './CozyDecor.tsx';
 import {
   FairyLightsGarland,
   LogoSuitcaseIcon,
@@ -49,7 +49,7 @@ export const GameHeader = ({
   onOpenResults,
 }: GameHeaderProps) => {
   return (
-    <header className="relative w-full max-w-4xl shrink-0 rounded-xl pixel-panel overflow-hidden">
+    <header className="relative w-full shrink-0 rounded-xl pixel-panel overflow-hidden">
       {/* Warm wooden header trim + fairy lights */}
       <div className="hidden sm:block bg-[#3A2217] w-full border-b-2 border-[#1A110C] px-3 pt-0.5">
         <FairyLightsGarland
@@ -66,7 +66,6 @@ export const GameHeader = ({
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-              <YarnPinkImg className="hidden lg:block w-5 h-4 shrink-0" />
               <h1 className="tiny-tidy-wordmark text-xs sm:text-sm lg:text-base font-black leading-none whitespace-nowrap">
                 Tiny Tidy
               </h1>
