@@ -670,10 +670,10 @@ const PackingGameView = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
-      className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] px-2 py-2 sm:px-5 sm:py-3.5 lg:px-8 flex flex-col items-center select-none"
+      className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] px-2 py-2 sm:px-4 sm:py-2.5 lg:px-6 flex flex-col items-center select-none"
     >
       {/* Unified Craft Room layout container across Mobile, Tablet & Desktop */}
-      <div className="relative w-full max-w-[68rem] my-auto flex flex-col items-center gap-2 sm:gap-3 lg:gap-4">
+      <div className="relative w-full max-w-[74rem] my-auto flex flex-col items-center gap-2 sm:gap-2.5 lg:gap-3">
 
         <GameHeader
           levelNumber={level.number}

@@ -165,8 +165,8 @@ body {
   .crate-shell {
     max-width: min(
       100%,
-      max(15rem, calc((100dvh - 15.5rem) * var(--crate-ratio, 1.03))),
-      42rem
+      max(15rem, calc((100dvh - 12.5rem) * var(--crate-ratio, 1.03))),
+      44rem
     );
   }
 

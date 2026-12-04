@@ -172,7 +172,7 @@ export const SuitcaseGrid = ({
     <div className="flex flex-col items-center w-full">
       {/* Unified Cozy Craft Room Frame (locked proportions across all viewports) */}
       <div
-        className="crate-shell pl-[7.5%] pr-[3%] pt-[20%] pb-1"
+        className="crate-shell pl-[7.5%] pr-[3%] pt-[14.5%] pb-1"
         style={crateShellStyle}
       >
         <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[9.5%] pb-[8.0%]">

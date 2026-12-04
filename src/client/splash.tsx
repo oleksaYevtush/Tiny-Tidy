@@ -74,8 +74,8 @@ export const Splash = () => {
   const hasStreak = dailyInfo.streak.available && dailyInfo.streak.current > 0;
 
   return (
-    <div className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] flex flex-col items-center px-2 sm:px-6 py-4 sm:py-6">
-      <div className="w-full max-w-[31rem] my-auto pl-[7.5%] pr-[3%] pt-[20%] pb-1">
+    <div className="attic-backdrop relative min-h-dvh w-full overflow-x-clip text-[#FAF0DC] flex flex-col items-center justify-center px-3 sm:px-6 py-2 sm:py-4">
+      <div className="w-full max-w-[min(27rem,max(18rem,calc((100dvh-3rem)*0.66)))] my-auto pl-[7.5%] pr-[3%] pt-[14%] pb-1">
         <div className="relative w-full craft-wall-mat rounded-b-xl rounded-t-[2px] pl-[6.8%] pr-[9.2%] pt-[9.5%] pb-[8.0%]">
           {/* Top overhanging wooden shelf + 7 props & anchored sparkle */}
           <div
@@ -159,7 +159,7 @@ export const Splash = () => {
             <PawCornerCap className="pointer-events-none absolute -bottom-[1.5%] -left-[1.5%] w-[8.5%] aspect-square z-25" />
             <PawCornerCap className="pointer-events-none absolute -bottom-[1.5%] -right-[1.5%] w-[8.5%] aspect-square z-25" />
 
-          <div className="bg-[#382116] border-2 border-[#1A110C] rounded-lg px-5 py-4 sm:p-6 flex flex-col items-center gap-3.5 text-center">
+          <div className="bg-[#382116] border-2 border-[#1A110C] rounded-lg px-4 py-3 sm:p-5 flex flex-col items-center gap-2.5 sm:gap-3 text-center">
             <p className="text-xs font-bold text-[#FAF0DC] tabular-nums">
               <span className="text-[#FFE394]">
                 Daily #{dailyInfo.challengeNumber}
@@ -172,7 +172,7 @@ export const Splash = () => {
 
             <div className="flex flex-col items-center gap-2">
               <div className="relative flex items-center justify-center">
-                <HeroCozyCrateImg className="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_3px_0_#1A110C]" />
+                <HeroCozyCrateImg className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_3px_0_#1A110C]" />
                 <PixelSparkle className="w-4 h-4 absolute -top-1 -right-1" />
               </div>
               <h1 className="tiny-tidy-wordmark text-2xl sm:text-3xl font-black leading-none text-balance">
