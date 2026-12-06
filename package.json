@@ -7,8 +7,8 @@
   "scripts": {
     "build": "vite build",
     "deploy": "npm run test:types && npm run lint && devvit upload",
-    "dev": "tsx src/server/index.ts",
-    "start": "NODE_ENV=production tsx src/server/index.ts",
+    "dev": "tsx src/server/local.ts",
+    "start": "NODE_ENV=production tsx src/server/local.ts",
     "launch": "npm run deploy && devvit publish",
     "lint": "eslint \"src/**/*.{ts,tsx}\" \"api/**/*.ts\"",
     "login": "devvit login",

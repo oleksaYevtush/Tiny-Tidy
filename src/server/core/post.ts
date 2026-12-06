@@ -1,7 +1,14 @@
-import { reddit } from '../devvitMock';
+import { context, reddit } from '@devvit/web/server';
 
 export const createPost = async () => {
+  const { subredditName } = context;
+  if (!subredditName) {
+    throw new Error('subredditName is required');
+  }
+
   return await reddit.submitCustomPost({
-    title: 'Tiny Tidy: Pack & Go — Daily Packing Puzzle',
+    subredditName,
+    title: 'Tiny Tidy: Cozy Cats — Daily Pixel Puzzle',
+    entry: 'default',
   });
 };

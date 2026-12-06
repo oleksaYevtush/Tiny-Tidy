@@ -23,7 +23,7 @@ const purgeIfExpired = (key: string): void => {
 };
 
 export const context = {
-  postId: 't3_local_daily_post',
+  postId: 't3_local_daily_post' as const,
   subredditName: 'tiny_tidy',
 };
 

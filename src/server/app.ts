@@ -1,10 +1,11 @@
 import { Hono } from 'hono';
-import { api } from './routes/api';
+import { createApiRouter } from './routes/api';
 import { forms } from './routes/forms';
 import { menu } from './routes/menu';
 import { triggers } from './routes/triggers';
+import type { ServerRuntime } from './runtime';
 
-export const createServerApp = (): Hono => {
+export const createServerApp = (runtime?: ServerRuntime): Hono => {
   const app = new Hono();
   const internal = new Hono();
 
@@ -12,7 +13,7 @@ export const createServerApp = (): Hono => {
   internal.route('/form', forms);
   internal.route('/triggers', triggers);
 
-  app.route('/api', api);
+  app.route('/api', createApiRouter(runtime));
   app.route('/internal', internal);
 
   app.notFound((c) => {

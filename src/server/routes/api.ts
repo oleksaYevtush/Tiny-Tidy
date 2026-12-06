@@ -1,5 +1,10 @@
 import { Hono } from 'hono';
-import { context, redis, reddit } from '../devvitMock';
+import {
+  context as devvitContext,
+  redis as devvitRedis,
+  reddit as devvitReddit,
+} from '@devvit/web/server';
+import type { ServerRuntime } from '../runtime';
 import type {
   CompleteDailyResponse,
   DailyInfoResponse,
@@ -243,66 +248,75 @@ const buildFlairStatus = (
   };
 };
 
-const readLeaderboardSnapshot = async (
-  challengeId: string,
-  levelId: string,
-  username: string
-): Promise<LeaderboardSnapshot> => {
-  const key = getLeaderboardKey(challengeId, levelId);
-  const [rawTop, rawRank, rawScore, totalPlayers] = await Promise.all([
-    redis.zRange(key, 0, 9),
-    redis.zRank(key, username),
-    redis.zScore(key, username),
-    redis.zCard(key),
-  ]);
-
-  const topEntries: LeaderboardEntry[] = rawTop.map((row, idx) => {
-    const decoded = decodeLeaderboardScore(row.score);
-    return {
-      rank: idx + 1,
-      username: row.member,
-      moves: decoded.moves,
-      timestamp: decoded.timestamp,
-      isCurrentUser: row.member === username,
-    };
-  });
-
-  const currentUserMoves =
-    rawScore !== undefined ? decodeLeaderboardScore(rawScore).moves : null;
-
-  return {
-    topEntries,
-    currentUserRank: rawRank !== undefined ? rawRank + 1 : null,
-    currentUserMoves,
-    totalPlayers,
-  };
-};
-
-const tryApplySubredditFlair = async (
-  username: string,
-  flairText: string
-): Promise<boolean> => {
-  const subredditName = context.subredditName;
-  if (!subredditName) {
-    return false;
+export const createApiRouter = (
+  runtime: ServerRuntime = {
+    context: devvitContext,
+    redis: devvitRedis,
+    reddit: devvitReddit,
   }
-  try {
-    await reddit.setUserFlair({
-      subredditName,
-      username,
-      text: flairText,
-      textColor: 'light',
-      backgroundColor: '#8B5D41',
+): Hono => {
+  const { context, redis, reddit } = runtime;
+
+  const readLeaderboardSnapshot = async (
+    challengeId: string,
+    levelId: string,
+    username: string
+  ): Promise<LeaderboardSnapshot> => {
+    const key = getLeaderboardKey(challengeId, levelId);
+    const [rawTop, rawRank, rawScore, totalPlayers] = await Promise.all([
+      redis.zRange(key, 0, 9),
+      redis.zRank(key, username),
+      redis.zScore(key, username),
+      redis.zCard(key),
+    ]);
+
+    const topEntries: LeaderboardEntry[] = rawTop.map((row, idx) => {
+      const decoded = decodeLeaderboardScore(row.score);
+      return {
+        rank: idx + 1,
+        username: row.member,
+        moves: decoded.moves,
+        timestamp: decoded.timestamp,
+        isCurrentUser: row.member === username,
+      };
     });
-    return true;
-  } catch {
-    return false;
-  }
-};
 
-export const api = new Hono();
+    const currentUserMoves =
+      rawScore !== undefined ? decodeLeaderboardScore(rawScore).moves : null;
 
-api.get('/daily', async (c) => {
+    return {
+      topEntries,
+      currentUserRank: rawRank !== undefined ? rawRank + 1 : null,
+      currentUserMoves,
+      totalPlayers,
+    };
+  };
+
+  const tryApplySubredditFlair = async (
+    username: string,
+    flairText: string
+  ): Promise<boolean> => {
+    const subredditName = context.subredditName;
+    if (!subredditName) {
+      return false;
+    }
+    try {
+      await reddit.setUserFlair({
+        subredditName,
+        username,
+        text: flairText,
+        textColor: 'light',
+        backgroundColor: '#8B5D41',
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const api = new Hono();
+
+  api.get('/daily', async (c) => {
   const { postId } = context;
 
   if (!postId) {
@@ -839,4 +853,9 @@ api.post('/subscribe', async (c) => {
       502
     );
   }
-});
+  });
+
+  return api;
+};
+
+export const api = createApiRouter();
