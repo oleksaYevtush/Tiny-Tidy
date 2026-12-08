@@ -1,0 +1,513 @@
+@import 'tailwindcss';
+
+:root {
+  --tt-amber: #f4b856;
+  --tt-amber-bright: #ffe18c;
+  --tt-terracotta: #d66d3a;
+  --tt-sage: #7ba58f;
+  --tt-olive: #3e4632;
+  --tt-crt: #6aa9be;
+  --tt-parchment: #e7cfa0;
+  --tt-parchment-alt: #dec492;
+  --tt-parchment-line: #b69666;
+  --tt-ink: #1a110c;
+  --tt-bg: #2f1c13;
+  --tt-panel: #4b2d1e;
+  --tt-panel-sm: #382116;
+  --tt-wood: #834e30;
+  --tt-wood-light: #a76841;
+  --tt-wood-dark: #5f3620;
+  --tt-text: #faf0dc;
+  --tt-text-muted: #e8d7bc;
+  --tt-invalid: #d95f59;
+}
+
+html,
+body {
+  background-color: var(--tt-bg);
+  color: var(--tt-text);
+  font-family:
+    'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Warm espresso studio backdrop matching the reference wall */
+.attic-backdrop {
+  background-color: #291812;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 6%,
+      rgba(244, 184, 86, 0.14) 0%,
+      rgba(155, 86, 48, 0.07) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(244, 184, 86, 0.05) 0%,
+      transparent 35%
+    );
+}
+
+/* Cozy Craft Room walnut backing mat */
+@utility craft-wall-mat {
+  background-color: #5e3c2b;
+  border: 3px solid var(--tt-ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 225, 140, 0.1),
+    inset 0 -3px 0 rgba(26, 17, 12, 0.45),
+    4px 6px 0 var(--tt-ink);
+}
+
+/* Honey-oak wood frame with horizontal pixel plank grain matching the reference frame */
+@utility wood-frame {
+  background-color: #8b5230;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 225, 140, 0.07) 0px,
+    rgba(255, 225, 140, 0.07) 2px,
+    transparent 2px,
+    transparent 6px,
+    rgba(42, 22, 12, 0.16) 6px,
+    rgba(42, 22, 12, 0.16) 8px
+  );
+  border: 3px solid var(--tt-ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 225, 140, 0.25),
+    inset 0 -2px 0 rgba(42, 22, 12, 0.52),
+    3px 4px 0 var(--tt-ink);
+}
+
+@utility wood-shelf {
+  background-color: #875031;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 225, 140, 0.07) 0px,
+    rgba(255, 225, 140, 0.07) 14px,
+    transparent 14px,
+    transparent 32px
+  );
+  border: 2px solid var(--tt-ink);
+  box-shadow:
+    inset 0 2px 0 #b47349,
+    inset 0 -2px 0 #532d18,
+    0 3px 0 rgba(26, 17, 12, 0.58);
+}
+
+.pixel-heading {
+  font-family:
+    'Courier New', 'Lucida Console', ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tiny-tidy-wordmark {
+  font-family:
+    'Courier New', 'Lucida Console', ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffe394;
+  text-shadow:
+    2px 2px 0 #1a110c,
+    -1px -1px 0 #1a110c,
+    1px -1px 0 #1a110c,
+    -1px 1px 0 #1a110c,
+    0 3px 0 #b3622f;
+}
+
+.pixel-crisp {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+/* Aspect- and viewport-aware game stage & crate scaling */
+.game-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.crate-shell {
+  width: 100%;
+  /* On single-column mobile, cap crate height to ~58dvh so the first row of cats stays visible */
+  max-width: min(100%, calc(58dvh * var(--crate-ratio, 1.03)), 32rem);
+}
+
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .crate-shell {
+    max-width: min(
+      100%,
+      /* Reserve ~24rem for header + tray on portrait tablets */
+      max(18rem, calc((100dvh - 24rem) * var(--crate-ratio, 1.03))),
+      42rem
+    );
+  }
+
+  .tray-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .game-stage-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .game-stage-crate {
+    grid-column: span 7 / span 7;
+  }
+
+  .game-stage-tray {
+    grid-column: span 5 / span 5;
+  }
+
+  .crate-shell {
+    max-width: min(
+      100%,
+      /* 10rem (~160px) reserves ~95px below header + ~60px bottom margin; 52rem caps huge 4K screens */
+      max(18rem, calc((100dvh - 10rem) * var(--crate-ratio, 1.03))),
+      52rem
+    );
+  }
+
+  .tray-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@utility pixel-panel {
+  background-color: var(--tt-panel);
+  border: 3px solid var(--tt-ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 225, 140, 0.14),
+    inset 0 -2px 0 rgba(26, 17, 12, 0.35),
+    4px 4px 0 var(--tt-ink);
+}
+
+.pixel-panel-sm {
+  background-color: var(--tt-panel-sm);
+  border: 2px solid var(--tt-ink);
+  box-shadow: 3px 3px 0 var(--tt-ink);
+}
+
+.pixel-btn {
+  border: 2px solid var(--tt-ink);
+  box-shadow: 3px 3px 0 var(--tt-ink);
+  transition:
+    transform 80ms steps(2),
+    box-shadow 80ms steps(2),
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--tt-ink);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--tt-ink);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+@keyframes pixelPop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pixelTwinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.75);
+    opacity: 0.6;
+  }
+}
+
+@keyframes fairyGlow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes meowFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.72);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.06);
+  }
+  32% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -32px) scale(0.94);
+  }
+}
+
+@keyframes catBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes catPlaced {
+  0% {
+    transform: scale(1.08, 0.9);
+  }
+  45% {
+    transform: scale(0.96, 1.05);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes catCellClick {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes neighborHeartFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 4px, 0) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(-50%, -2px, 0) scale(1.08);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-50%, -10px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -16px, 0) scale(0.92);
+  }
+}
+
+@keyframes crateLidClose {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pawPeekOut {
+  0%,
+  35% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes finaleBulbOn {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-pixel-pop {
+  animation: pixelPop 220ms steps(4) forwards;
+}
+
+.animate-pixel-twinkle {
+  animation: pixelTwinkle 900ms steps(2) infinite;
+}
+
+.animate-fairy-glow {
+  animation: fairyGlow 2.4s ease-in-out infinite;
+}
+
+.animate-meow-float {
+  animation: meowFloat 1150ms steps(12) forwards;
+}
+
+.animate-cat-breathe {
+  animation: catBreathe 3s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.cat-tail-twitch {
+  transform: translate3d(0, -1px, 0);
+  transition: transform 90ms steps(2);
+}
+
+.animate-cat-placed {
+  animation: catPlaced 120ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  transform-origin: center center;
+}
+
+.animate-cat-cell-click {
+  animation: catCellClick 140ms ease-out forwards;
+}
+
+.animate-neighbor-heart {
+  animation: neighborHeartFloat 950ms ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.animate-crate-lid {
+  animation: crateLidClose 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-paw-peek {
+  animation: pawPeekOut 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-finale-bulb {
+  animation: finaleBulbOn 360ms ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+@keyframes fastFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-fast-fade {
+  animation: fastFadeIn 150ms ease-out forwards;
+}
+
+@keyframes ghostHandSlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(1);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(0.96);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(0.96);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(var(--ghost-dx, 0px), var(--ghost-dy, -120px), 0)
+      scale(0.98);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(var(--ghost-dx, 0px), var(--ghost-dy, -120px), 0)
+      scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ghost-dx, 0px), var(--ghost-dy, -120px), 0)
+      scale(1);
+  }
+}
+
+.animate-ghost-hand {
+  animation: ghostHandSlide 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-pop {
+    animation: fastFadeIn 150ms ease-out forwards;
+  }
+  .animate-pixel-twinkle,
+  .animate-fairy-glow,
+  .animate-meow-float,
+  .animate-cat-breathe,
+  .animate-cat-placed,
+  .animate-cat-cell-click,
+  .animate-neighbor-heart,
+  .animate-paw-peek,
+  .animate-finale-bulb,
+  .animate-ghost-hand {
+    animation: none;
+  }
+  .cat-tail-twitch {
+    transform: none;
+    transition: none;
+  }
+  .animate-crate-lid {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 150ms ease-out;
+  }
+}

@@ -1,0 +1,182 @@
+import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
+import {
+  getShapeBounds,
+  rotateShape,
+  type GameItem,
+  type PlacedItem,
+  type Rotation,
+} from '../../shared/game/index.ts';
+import { ItemSprite } from './ItemSprite.tsx';
+
+type ItemInventoryProps = {
+  readonly items: readonly GameItem[];
+  readonly placedItems: readonly PlacedItem[];
+  readonly pendingRotations: Readonly<Record<string, Rotation>>;
+  readonly selectedItemId: string | null;
+  readonly draggingItemId: string | null;
+  readonly trayRef?: RefObject<HTMLElement | null> | undefined;
+  readonly onSelectItem: (itemId: string) => void;
+  readonly onItemPointerDown?:
+    | ((e: ReactPointerEvent<HTMLElement>, item: GameItem) => void)
+    | undefined;
+};
+
+type TokenVisual = {
+  readonly badgeClass: string;
+  readonly symbol: string;
+  readonly patternName: string;
+};
+
+const PALETTE_VISUALS: Record<GameItem['colorToken'], TokenVisual> = {
+  rose: {
+    badgeClass: 'bg-[#E27A48] text-[#1A110C]',
+    symbol: '◆',
+    patternName: 'amber diamond',
+  },
+  lavender: {
+    badgeClass: 'bg-[#6AA9BE] text-[#1A110C]',
+    symbol: '●',
+    patternName: 'teal dot',
+  },
+  sage: {
+    badgeClass: 'bg-[#7BA58F] text-[#1A110C]',
+    symbol: '▲',
+    patternName: 'sage triangle',
+  },
+  cream: {
+    badgeClass: 'bg-[#F4B856] text-[#1A110C]',
+    symbol: '★',
+    patternName: 'gold star',
+  },
+  midnight: {
+    badgeClass: 'bg-[#C9BEA8] text-[#1A110C]',
+    symbol: '■',
+    patternName: 'stone square',
+  },
+};
+
+export const ItemInventory = ({
+  items,
+  placedItems,
+  pendingRotations,
+  selectedItemId,
+  draggingItemId,
+  trayRef,
+  onSelectItem,
+  onItemPointerDown,
+}: ItemInventoryProps) => {
+  const placedMap = new Map(placedItems.map((p) => [p.itemId, p]));
+
+  return (
+    <section
+      ref={trayRef}
+      aria-label="Cozy Kitties shelf"
+      className="relative w-full min-w-0 rounded-xl craft-wall-mat p-2 sm:p-3 flex flex-col gap-1.5 sm:gap-2"
+    >
+      <div className="flex items-center justify-between gap-2 px-2.5 wood-shelf rounded-lg py-1">
+        <h2 className="pixel-heading text-[10px] sm:text-xs font-bold text-[#FFE394] truncate">
+          Cozy Kitties
+        </h2>
+        <span className="text-[10px] sm:text-[11px] font-semibold text-[#FAF0DC] whitespace-nowrap shrink-0">
+          2×Tap rotates
+        </span>
+      </div>
+
+      <div className="tray-cards-grid grid grid-cols-2 min-[340px]:grid-cols-3 gap-1.5 sm:gap-2">
+        {items.map((item) => {
+          const placed = placedMap.get(item.id);
+          const isPacked = placed !== undefined;
+          const isSelected = selectedItemId === item.id;
+          const isDragging = draggingItemId === item.id;
+          const rotation = placed?.rotation ?? pendingRotations[item.id] ?? 0;
+          const bounds = getShapeBounds(rotateShape(item.baseCells, rotation));
+          const tokenVisual = PALETTE_VISUALS[item.colorToken];
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              data-cat-card="true"
+              onClick={() => onSelectItem(item.id)}
+              onPointerDown={
+                onItemPointerDown ? (e) => onItemPointerDown(e, item) : undefined
+              }
+              aria-pressed={isSelected}
+              aria-label={`${item.name}, ${tokenVisual.patternName}, ${bounds.width} by ${bounds.height}, ${rotation} degrees${
+                isPacked ? ', packed in crate' : ', on shelf'
+              }`}
+              className={`touch-none select-none relative rounded-lg sm:rounded-xl min-h-[48px] min-w-[44px] flex flex-col items-center justify-between gap-0.5 p-1 sm:p-2 border-2 border-[#1A110C] transition-transform duration-100 cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A] ${
+                isSelected
+                  ? 'bg-[#FFE6AA] ring-2 ring-[#F4B856] shadow-[3px_5px_0_#1A110C]'
+                  : isPacked
+                    ? 'bg-[#C9B48D] opacity-85 shadow-[2px_2px_0_#1A110C]'
+                    : 'bg-[#F3E2BD] hover:bg-[#FAF0DC] shadow-[2px_2px_0_#1A110C]'
+              } ${isDragging ? 'opacity-35' : ''}`}
+              style={
+                isSelected
+                  ? { transform: 'translate3d(0, -2px, 0)' }
+                  : undefined
+              }
+            >
+              {/* Colorblind-safe geometric symbol + dimensions & angle/check */}
+              <div className="w-full flex items-center justify-between gap-1 text-[9px] sm:text-[10px] font-bold tabular-nums leading-none">
+                <span
+                  className={`px-1 py-0.5 rounded border border-[#1A110C] inline-flex items-center gap-0.5 ${tokenVisual.badgeClass}`}
+                >
+                  <span aria-hidden="true">{tokenVisual.symbol}</span>
+                  <span>
+                    {bounds.width}×{bounds.height}
+                  </span>
+                </span>
+                {isPacked ? (
+                  <span className="text-[#26543A] font-black">✓</span>
+                ) : (
+                  <span className="text-[#4B2D1E] font-bold">{rotation}°</span>
+                )}
+              </div>
+
+              {/* Cat portrait slot */}
+              <div
+                className={`relative w-full py-0.5 sm:py-1 px-1 rounded-md border border-[#1A110C] flex items-center justify-center ${
+                  isSelected
+                    ? 'bg-[#6F4329]'
+                    : isPacked
+                      ? 'bg-[#563827]'
+                      : 'bg-[#4B2B1B]'
+                }`}
+              >
+                <div className="relative w-10 h-7 sm:w-12 sm:h-9 lg:w-14 lg:h-10 flex items-center justify-center">
+                  {isSelected && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-2 bottom-0 h-1 bg-[#1A110C] opacity-45"
+                      style={{ transform: 'translate3d(0, 2px, 0)' }}
+                    />
+                  )}
+                  <div
+                    className="relative w-full h-full flex items-center justify-center"
+                    style={
+                      isSelected
+                        ? { transform: 'translate3d(0, -2px, 0)' }
+                        : undefined
+                    }
+                  >
+                    <ItemSprite
+                      item={item}
+                      rotation={rotation}
+                      animateIdle={!isPacked && !isDragging && !isSelected}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <span className="text-[9px] sm:text-[11px] font-extrabold text-[#1A110C] truncate max-w-full leading-tight">
+                {item.name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+};

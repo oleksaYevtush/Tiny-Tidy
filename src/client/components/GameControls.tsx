@@ -1,0 +1,203 @@
+import {
+  HintIcon,
+  ResetIcon,
+  RotateIcon,
+  StarIcon,
+  UndoIcon,
+} from './PixelIcons.tsx';
+
+type GameControlsProps = {
+  readonly canRotate: boolean;
+  readonly canUndo: boolean;
+  readonly canReturnToTray: boolean;
+  readonly isSolved?: boolean;
+  readonly selectedItemName: string | null;
+  readonly moves: number;
+  readonly statusMessage: string | null;
+  readonly showRotateHint?: boolean;
+  readonly showHintTooltip?: boolean;
+  readonly onRotate: () => void;
+  readonly onUndo: () => void;
+  readonly onHint: () => void;
+  readonly onReset: () => void;
+  readonly onReturnToTray: () => void;
+  readonly onOpenResults?: (() => void) | undefined;
+  readonly onDismissRotateHint?: () => void;
+  readonly onDismissHintTooltip?: () => void;
+};
+
+export const GameControls = ({
+  canRotate,
+  canUndo,
+  canReturnToTray,
+  isSolved = false,
+  selectedItemName,
+  moves,
+  statusMessage,
+  showRotateHint = false,
+  showHintTooltip = false,
+  onRotate,
+  onUndo,
+  onHint,
+  onReset,
+  onReturnToTray,
+  onOpenResults,
+  onDismissRotateHint,
+  onDismissHintTooltip,
+}: GameControlsProps) => {
+  return (
+    <div className="relative w-full shrink-0 pixel-panel rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2 flex flex-col gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+        {isSolved ? (
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={onReset}
+              aria-label="Play this level again"
+              className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 bg-[#F4B856] hover:bg-[#FFCA6C] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0DC]"
+            >
+              <ResetIcon className="w-4 h-4 shrink-0" />
+              <span>Play again</span>
+            </button>
+            {onOpenResults && (
+              <button
+                type="button"
+                onClick={onOpenResults}
+                aria-label="Open level results and leaderboard"
+                className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 bg-[#7BA58F] hover:bg-[#8EB8A2] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+              >
+                <StarIcon filled className="w-4 h-4 shrink-0" />
+                <span>Results</span>
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <div className="relative">
+              {showRotateHint && (
+                <div
+                  role="status"
+                  className="animate-pixel-pop rounded-xl absolute bottom-full left-0 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#6AA9BE] text-[#FAF0DC] text-[11px] font-bold w-max max-w-[min(17rem,calc(100vw-2rem))] shadow-[3px_3px_0_#1A110C]"
+                >
+                  <span>Try Rotate (R) or 2×Tap cat</span>
+                  {onDismissRotateHint && (
+                    <button
+                      type="button"
+                      onClick={onDismissRotateHint}
+                      aria-label="Dismiss rotate hint"
+                      className="-my-2 -mr-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#FFDC8A] hover:text-[#FAF0DC] font-black cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={onRotate}
+                disabled={!canRotate}
+                aria-label="Rotate selected cat 90 degrees (shortcut R)"
+                className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 bg-[#D79D66] hover:bg-[#E4AD77] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+              >
+                <RotateIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Rotate</span>
+              </button>
+            </div>
+
+            {canReturnToTray ? (
+              <button
+                type="button"
+                onClick={onReturnToTray}
+                aria-label="Unpack selected cat back to shelf (Delete)"
+                className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1 px-3 py-2 bg-[#E27A48] hover:bg-[#EC8858] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+              >
+                <span>Unpack</span>
+              </button>
+            ) : (
+              <div className="relative">
+                {showHintTooltip && !showRotateHint && (
+                  <div
+                    role="status"
+                    className="animate-pixel-pop rounded-xl absolute bottom-full -left-14 sm:left-1/2 sm:-translate-x-1/2 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A110C] border-2 border-[#F4B856] text-[#FAF0DC] text-[11px] font-bold w-max max-w-[min(17rem,calc(100vw-2rem))] shadow-[3px_3px_0_#1A110C]"
+                  >
+                    <span>Stuck? Places 1 cat for you</span>
+                    {onDismissHintTooltip && (
+                      <button
+                        type="button"
+                        onClick={onDismissHintTooltip}
+                        aria-label="Dismiss hint tooltip"
+                        className="-my-2 -mr-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#F4B856] hover:text-[#FAF0DC] font-black cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={onHint}
+                  aria-label="Show packing hint (places one cat)"
+                  className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#F4B856] hover:bg-[#FFCA6C] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0DC]"
+                >
+                  <HintIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <span>Hint</span>
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={onUndo}
+              disabled={!canUndo}
+              aria-label="Undo last move (shortcut Z)"
+              className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 bg-[#42271D] hover:bg-[#523124] text-[#FAF0DC] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+            >
+              <UndoIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>Undo</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onReset}
+              aria-label="Reset crate"
+              className="pixel-btn rounded-xl min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 bg-[#D79D66] hover:bg-[#E4AD77] text-[#1A110C] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDC8A]"
+            >
+              <ResetIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="hidden sm:inline">Reset</span>
+            </button>
+          </div>
+        )}
+
+        <div className="flex items-center gap-2 text-xs font-bold text-[#FAF0DC] ml-auto tabular-nums">
+          {!isSolved && selectedItemName && (
+            <>
+              <span className="hidden sm:inline text-[#FFE394] whitespace-nowrap">
+                {selectedItemName}
+              </span>
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline text-[#E8D7BC]/60"
+              >
+                ·
+              </span>
+            </>
+          )}
+          <span className="text-[#FFE394] whitespace-nowrap">
+            Moves: {moves}
+          </span>
+        </div>
+      </div>
+
+      <p
+        role="status"
+        aria-live="polite"
+        className="text-[11px] sm:text-xs font-medium text-[#FAF0DC] leading-snug bg-[#382116]/90 rounded-lg px-2.5 py-1 border border-[#1A110C]/70"
+      >
+        {isSolved
+          ? 'Level complete! Click Play again to replay or pick another level above.'
+          : (statusMessage ??
+            'Arrows move, R rotates, Enter places, or drag cats into the crate.')}
+      </p>
+    </div>
+  );
+};
